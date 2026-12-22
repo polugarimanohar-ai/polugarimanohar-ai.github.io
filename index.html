@@ -27,7 +27,90 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#060914;--bg2:#0b1124;--tx:#eaf0ff;--mu:#9aa6cc;--card:rgba(255,255,255,.045);--bd:rgba(140,160,255,.16);--a:#4f8cff;--b:#9b6bff;--c:#22d3ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f4f6ff;--bg2:#e8ecff;--tx:#0b1230;--mu:#4a557f;--card:rgba(255,255,255,.8);--bd:rgba(60,80,200,.18);--c:#0891b2;color-scheme:light}
+:root[data-theme=dark]{--bg:#060914;--bg2:#0b1124;--tx:#eaf0ff;--mu:#9aa6cc;--card:rgba(255,255,255,.045);--bd:rgba(140,160,255,.16);--c:#22d3ee;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.grad,.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 20px}
+section{padding:84px 0;position:relative}h2{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 30px;max-width:640px}
+.grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font:600 .75rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:50}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));z-index:40;border:1px solid var(--bd);border-radius:999px;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px;padding:0 10px 0 20px}
+nav .links{display:flex;gap:4px;font-size:.88rem;color:var(--mu)}nav .links a{padding:6px 11px;border-radius:99px;transition:.2s}nav .links a:hover,nav .links a.act{color:var(--tx);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 .9rem Inter,sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.btn.p,.tabs .btn.on{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#fff;box-shadow:0 8px 28px rgba(79,140,255,.35)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}nav .btn{padding:8px 14px}#menu{display:none}
+@media(max-width:900px){nav .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;padding:12px}nav .links.open{display:flex}#menu{display:inline-flex}#rq{display:none}}
+#hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 40px;background:var(--bg)}
+#hero:before,#hero:after{content:"";position:absolute;width:540px;height:540px;border-radius:50%;filter:blur(90px);opacity:.45;animation:fl 14s ease-in-out infinite alternate}
+#hero:before{background:var(--b);top:-160px;right:-120px}#hero:after{background:var(--a);bottom:-200px;left:-160px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.12)}}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}@media(max-width:860px){.hg{grid-template-columns:1fr}}
+h1{font-size:clamp(2.2rem,6.2vw,4rem);line-height:1.05;margin:6px 0 18px;letter-spacing:-.02em}
+.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.tag{display:inline-block;font-size:.78rem;padding:4px 12px;border:1px solid var(--bd);border-radius:99px;color:var(--mu);margin:0 6px 6px 0;background:var(--card)}
+.ph{aspect-ratio:1;max-width:320px;margin:auto;border-radius:32px;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:.85rem;padding:20px;position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--a),var(--b),var(--c)) border-box;box-shadow:0 30px 80px rgba(79,140,255,.25)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stats{display:grid;gap:14px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;text-align:center;backdrop-filter:blur(12px)}
+.stat b{display:block;font:700 2rem "Space Grotesk",sans-serif;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{color:var(--mu);font-size:.85rem}
+.marq{overflow:hidden;margin:44px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#marq{display:flex;gap:12px;width:max-content;animation:mq 50s linear infinite}#marq span{padding:8px 16px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mu);white-space:nowrap;font-size:.88rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px;transition:.3s;backdrop-filter:blur(10px)}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(130,150,255,.2),transparent 60%)}
+.card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 20px 50px rgba(79,140,255,.15)}.card:hover:before{opacity:1}
+.card h3{margin:0 0 8px;font-size:1.1rem}
+.tl{border-left:2px solid var(--bd);margin-left:10px;padding-left:28px}.tl .it{position:relative;margin-bottom:26px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px 22px}
+.tl .it:before{content:"";position:absolute;left:-39px;top:24px;width:16px;height:16px;border-radius:50%;background:linear-gradient(var(--a),var(--b));box-shadow:0 0 0 5px rgba(79,140,255,.2)}
+.tl h3{margin:0}.org{color:var(--c);font-weight:600}.dt{color:var(--mu);font-size:.85rem}.tl ul{margin:10px 0 0;padding-left:18px}.tl li{margin:3px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.note{font-size:.82rem;color:var(--mu);border:1px dashed var(--bd);border-radius:12px;padding:10px 14px;margin-top:12px}
+.rv{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+dialog{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:24px;max-width:680px;width:calc(100% - 28px);max-height:88vh;overflow:auto;padding:26px}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(5px)}dialog h3{margin-top:0}dialog h4{margin:16px 0 4px;color:var(--c)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{padding:6px 11px;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-size:.8rem}.flow i{color:var(--b)}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+label{font-size:.85rem;color:var(--mu);display:block;margin:12px 0 4px}.err{color:#f87171;font-size:.8rem;min-height:1em}.hp{position:absolute;left:-9999px}.ok{color:#34d399}.no{color:#f59e0b}
+footer{padding:40px 0;text-align:center;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--bg2);padding:8px 14px;border-radius:8px}
+section.alt{background:var(--bg2)}#hero:before,#hero:after,#home:before,#home:after{opacity:.28}
+#home{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 40px;position:relative}
+#home:before,#home:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(100px);animation:fl 14s ease-in-out infinite alternate}
+#home:before{background:var(--b);top:-160px;right:-120px}#home:after{background:var(--a);bottom:-200px;left:-160px;animation-delay:-6s}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--c);margin-bottom:6px}
+.facts{list-style:none;margin:0;padding:0}.facts li{padding:7px 0;border-bottom:1px solid var(--bd)}.facts li:last-child{border:0}
+.stats{grid-template-columns:repeat(3,1fr);margin-top:26px}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}.dl:last-child{border:0}
+
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(35% 35% at 20% 20%,rgba(79,140,255,.18),transparent),radial-gradient(30% 30% at 80% 30%,rgba(155,107,255,.16),transparent),radial-gradient(30% 30% at 50% 85%,rgba(34,211,238,.12),transparent);animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+.btn{position:relative;overflow:hidden;transition:translate .2s,box-shadow .25s,border-color .25s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+.btn:hover::after{left:130%}.btn:hover{box-shadow:0 8px 28px rgba(79,140,255,.35)}.btn:active{scale:.96}
+.card{background-image:radial-gradient(280px circle at var(--mx,-500px) var(--my,-500px),rgba(79,140,255,.18),transparent 70%);transition:transform .25s ease-out,border-color .25s,box-shadow .25s}
+.card:hover{box-shadow:0 18px 40px rgba(20,30,90,.3)}
+#role{font:700 clamp(1.2rem,3vw,1.7rem) "Space Grotesk",sans-serif;color:var(--c);min-height:1.6em;margin-top:12px}
+#role::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#photo img{animation:float 6s ease-in-out infinite}@keyframes float{50%{translate:0 -10px}}
+#hire{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45}
+#ask{max-width:min(520px,calc(100% - 24px))}
+#ask .row{flex-wrap:wrap;gap:8px}#ans{min-height:5em;border-left:3px solid var(--a);padding-left:14px}
+@media(prefers-reduced-motion:reduce){body::before,#photo img,#role::after{animation:none}.btn::after{display:none}}
+
+</style>
 </head>
 
 <body>
@@ -86,8 +169,7 @@
 <p class="sub" style="font-size:1.1rem;margin-top:14px">
 MCA graduate who builds practical AI applications in Python:
 LLM-powered assistants, RAG pipelines, document intelligence and
-automation workflows. Two AI/ML internships and hands-on projects
-with LangGraph, FastAPI and OCR.
+automation workflows. 13+ months of AI/ML internship experience across two companies, with hands-on projects in LangGraph, FastAPI and OCR.
 </p>
 
 <div class="row">
@@ -126,7 +208,7 @@ can actually use.
 </p>
 
 <p>
-I have worked as an AI/ML intern at Aventior Digital in Pune and as a
+I have 13+ months of internship experience: I worked as an AI/ML intern at Aventior Digital in Pune and as a
 Chatbot Developer intern at ASVIX Innovations LLP, where I contributed
 to a RAG-based chatbot for IGNOU’s MCJ programme.
 </p>
@@ -144,6 +226,7 @@ generative AI, agentic AI, LLM/RAG development and Python development.
 <h3>At a glance</h3>
 
 <ul class="facts">
+<li><b>Experience:</b> 13+ months of AI/ML internships</li>
 <li><b>Education:</b> MCA, CGPA 8.69</li>
 <li><b>Focus:</b> LLMs, RAG, AI agents, OCR</li>
 <li><b>Languages:</b> Python, SQL, Java, JavaScript</li>
@@ -176,7 +259,7 @@ generative AI, agentic AI, LLM/RAG development and Python development.
 
 <h2>Professional <span class="grad">Experience</span></h2>
 
-<p class="sub">Internships, with supporting employer documents.</p>
+<p class="sub">13+ months across two internships, with supporting employer documents.</p>
 
 <div class="tl">
 
@@ -491,7 +574,217 @@ The quickest way to reach me is email or LinkedIn.
 </div>
 </dialog>
 
-<script src="script.js" defer></script>
 
+<script>
+/* ===== CONFIG: edit this block to update the site ===== */
+const CONFIG={
+email:"polugarimanohar8@gmail.com",
+linkedin:"https://www.linkedin.com/in/polugari-manohar-2995a328b",
+github:"https://github.com/polugarimanohar-ai",
+photo:"profile.jpg",
+resumeUpdated:"December 2026",
+resumes:[{label:"AI/ML Engineer",note:"Computer vision, OCR, LLMs and RAG",url:"resume.pdf"},{label:"Generative AI Engineer",note:"LLMs, RAG and AI agents",url:"resume-genai.pdf"},{label:"Python Developer",note:"FastAPI, REST APIs and automation",url:"resume-python.pdf"}],
+linkedinPosts:["https://lnkd.in/p/d2ieVq3z", "https://lnkd.in/p/dh_5fn2Z", "https://lnkd.in/p/dKQde2dK", "https://lnkd.in/p/dhrFYMKD", "https://lnkd.in/p/dFjSayNj", "https://lnkd.in/p/dcmVxdfs", "https://lnkd.in/p/d_qnYyT2", "https://lnkd.in/p/dTHK2UVx", "https://lnkd.in/p/dAnigFS2", "https://lnkd.in/p/dEG28sMX", "https://lnkd.in/p/dmtJyR8C", "https://lnkd.in/p/d6Eqh-ZD", "https://lnkd.in/p/dkeqUfQK", "https://lnkd.in/p/dte8S5qR"],
+docs:[{"title": "Aventior internship letter", "org": "Aventior Digital \u00b7 1 Jul 2026", "pages": ["aventior-internship-letter-1.jpg"], "file": "aventior-internship-letter.pdf"}, {"title": "Asvix experience certificate", "org": "ASVIX Innovations LLP \u00b7 15 Jun 2026", "pages": ["asvix-experience-certificate-1.jpg", "asvix-experience-certificate-2.jpg"], "file": "asvix-experience-certificate.pdf"}, {"title": "Asvix completion certificate", "org": "ASVIX Innovations LLP \u00b7 15 Jun 2026", "pages": ["asvix-completion-certificate-1.jpg"], "file": "asvix-completion-certificate.pdf"}],
+projects:[{"id": "resume", "title": "AI Resume Analyzer", "tier": "Featured", "stack": ["Python", "Streamlit", "n8n", "Groq LLM", "ReportLab"], "summary": "Compares a resume PDF with a job description and returns skill gaps, suggestions, a tailored resume and a PDF report.", "problem": "Job seekers find it hard to see how well a resume fits a job description and which skills are missing.", "solution": "A Streamlit app sends the resume PDF and job description to an n8n workflow. The workflow extracts the text and uses a Groq-hosted LLM to return an estimated match score, matching and missing skills, suggestions and a tailored resume. Prompts forbid inventing facts that are not in the resume.", "flow": ["Streamlit UI", "n8n webhook", "PDF text extraction", "Groq LLM analysis", "Tailored resume", "Dashboard + PDF report"], "feat": ["Resume PDF text extraction", "Job description matching with an AI-estimated score (not an ATS score)", "Matching and missing skills, ATS keywords", "Experience, education and project analysis with suggestions", "Tailored plain-text resume and downloadable PDF report"], "contribution": "Built the Streamlit interface, the n8n workflow, and the prompts and validation that keep results grounded in the uploaded resume.", "limits": ["Runs locally with n8n; there is no public demo yet", "Scanned or image-only PDFs have no extractable text", "Scores can vary slightly between runs"], "repo": "", "demo": ""}, {"id": "voice", "title": "Voice-Based Restaurant Ordering AI Agent", "tier": "Featured", "stack": ["Python", "LangGraph", "Speech-to-text", "Twilio", "SQLite"], "summary": "A voice agent that takes restaurant orders over calls and processes them automatically.", "flow": ["Caller", "Twilio", "Speech-to-text", "LangGraph agent", "SQLite", "Billing + email"], "feat": ["Voice ordering through Twilio", "Speech-to-text processing", "Automated order processing", "Billing and email integration"], "repo": "", "demo": ""}, {"id": "ka", "title": "Agentic Enterprise Knowledge Assistant", "tier": "Featured", "stack": ["LangGraph", "ChromaDB", "FastAPI", "Python", "RAG"], "summary": "A multi-agent RAG assistant that answers questions from enterprise documents with grounded, source-based responses.", "flow": ["Question", "FastAPI endpoint", "Query understanding", "ChromaDB retrieval", "Answer generation", "Grounded answer"], "feat": ["Agents for query understanding, retrieval and answer generation", "Document embeddings stored in ChromaDB", "Exposed through FastAPI endpoints"], "repo": "", "demo": ""}, {"id": "ocr", "title": "Intelligent Document Processing and OCR", "tier": "Featured", "stack": ["Python", "PaddleOCR", "DeepSeek OCR", "TrOCR"], "summary": "Extracts text from documents with several OCR engines and automates downstream information processing.", "flow": ["Document", "PaddleOCR / DeepSeek OCR / TrOCR", "Text extraction", "Information processing"], "feat": ["Document text extraction", "Automated information processing"], "repo": "", "demo": ""}, {"id": "chat", "title": "AI Chatbot Application", "tier": "Project", "stack": ["Python", "LangChain", "LLM integration", "APIs"], "summary": "A conversational AI application using LangChain, LLM integration and API integration.", "repo": "", "demo": ""}, {"id": "cv", "title": "Object Detection and Worker Counting", "tier": "Project", "stack": ["YOLO", "OpenCV", "Python"], "summary": "Object detection and worker counting for camera and video footage using YOLO models and OpenCV frame processing.", "repo": "", "demo": ""}, {"id": "dec", "title": "Optimal Ambulance Positioning", "tier": "Project", "stack": ["Python", "Deep Embedded Clustering", "K-Means", "GMM", "Agglomerative"], "summary": "Identified suitable ambulance positions from location data, comparing DEC with K-Means, GMM and Agglomerative Clustering on 50,000+ records.", "repo": "", "demo": ""}, {"id": "car", "title": "Used Car Price Prediction", "tier": "Project", "stack": ["Python", "Pandas", "NumPy", "Scikit-learn"], "summary": "A Linear Regression model that predicts used car prices, covering data cleaning, feature engineering, training and evaluation.", "repo": "", "demo": ""}]};
+const SK={"Programming":["Python","SQL","Java","JavaScript","PHP","C","HTML","CSS"],"AI & Machine Learning":["Machine Learning","Deep Learning","NLP","Computer Vision","OCR","Hugging Face","Scikit-learn","Pandas","NumPy"],"Generative AI":["LLMs","Prompt Engineering","RAG","LangChain","LangGraph","LlamaIndex","OpenAI API","AI Agents"],"Vector Databases":["FAISS","ChromaDB","Pinecone","Qdrant"],"Backend & Development":["FastAPI","Flask","REST APIs","Docker"],"Databases":["MySQL","PostgreSQL","SQLite"],"Automation & Tools":["n8n","Git","GitHub"],"Computer Vision & OCR":["OpenCV","YOLO","PaddleOCR","TrOCR","DeepSeek OCR"],"Cloud":["AWS (fundamentals)","Azure (fundamentals)"]};
+/* ===== end CONFIG ===== */
+const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=CONFIG,dlg=$("#dlg"),ext=(el,u)=>{el.href=u;el.target="_blank";el.rel="noopener"};
+$("#yr").textContent=new Date().getFullYear();
+["#nin","#hli","#lip"].forEach(s=>ext($(s),P.linkedin));ext($("#hgh"),P.github);
+/* theme + menu + dialog */
+try{const t=localStorage.getItem("th");if(t){document.documentElement.dataset.theme=t;$("#th").textContent=t==="dark"?"☀":"☾"}}catch(e){}
+$("#th").onclick=()=>{const d=document.documentElement,now=d.dataset.theme||"dark",n=now==="dark"?"light":"dark";d.dataset.theme=n;$("#th").textContent=n==="dark"?"☀":"☾";try{localStorage.setItem("th",n)}catch(e){}};
+$("#menu").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#menu").setAttribute("aria-expanded",o)};$("#lk").onclick=()=>$("#lk").classList.remove("open");
+$("#cls").onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+const show=h=>{$("#dc").innerHTML=h;dlg.showModal()};
+/* photo */
+const im=new Image();im.alt="Polugari Manohar";im.onload=()=>{$("#photo").textContent="";$("#photo").append(im)};im.src=P.photo;
+/* stats */
+$("#stats").innerHTML=[["13+","Months interning"],[2,"Internships"],[P.projects.length,"Projects"],["8.69","MCA CGPA"]].map(x=>'<div class="stat"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>").join("");
+/* skills */
+let cur="All";const tabs=$("#stabs"),sg=$("#sgrid");
+function drawSk(){tabs.innerHTML="";["All",...Object.keys(SK)].forEach(k=>{const b=E("button",esc(k),"btn"+(k===cur?" on":""));b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{cur=k;drawSk()};tabs.append(b)});
+sg.innerHTML="";Object.entries(SK).filter(([k])=>cur==="All"||k===cur).forEach(([k,v])=>sg.append(E("div","<h3>"+esc(k)+"</h3>"+v.map(s=>'<span class="tag">'+esc(s)+"</span>").join(""),"card")))}drawSk();
+/* projects */
+const pg=$("#pgrid"),tg=s=>s.map(x=>'<span class="tag">'+esc(x)+"</span>").join(""),li=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+P.projects.forEach(p=>{const c=E("button",'<span class="badge">'+esc(p.tier)+"</span><h3>"+esc(p.title)+"</h3><p class='dt' style='margin:0 0 8px'>"+esc(p.summary)+"</p><div>"+tg(p.stack)+'</div><p class="dt" style="margin:10px 0 0">View case study →</p>',"card");c.style.cssText="text-align:left;cursor:pointer;font:inherit;color:inherit";c.onclick=()=>openP(p);pg.append(c)});
+function openP(p){let h="<h3>"+esc(p.title)+"</h3><p>"+esc(p.summary)+"</p>";
+if(p.problem)h+="<h4>Problem</h4><p>"+esc(p.problem)+"</p>";if(p.solution)h+="<h4>Solution</h4><p>"+esc(p.solution)+"</p>";
+if(p.flow)h+="<h4>Architecture and workflow</h4><div class='flow'>"+p.flow.map(esc).map(f=>"<span>"+f+"</span>").join("<i>→</i>")+"</div>";
+h+="<h4>Technologies</h4>"+tg(p.stack);if(p.feat)h+="<h4>Features</h4>"+li(p.feat);
+if(p.contribution)h+="<h4>My contribution</h4><p>"+esc(p.contribution)+"</p>";if(p.limits)h+="<h4>Limitations and next steps</h4>"+li(p.limits);
+if(p.repo||p.demo)h+="<div class='row'>"+(p.repo?'<a class="btn" href="'+esc(p.repo)+'" target="_blank" rel="noopener">GitHub ↗</a>':"")+(p.demo?'<a class="btn" href="'+esc(p.demo)+'" target="_blank" rel="noopener">Live demo ↗</a>':"")+"</div>";show(h)}
+/* documents */
+function openD(d){show("<h3>"+esc(d.title)+"</h3><p class='dt'>"+esc(d.org)+"</p>"+d.pages.map(u=>"<img alt='"+esc(d.title)+"' src='"+esc(u)+"' style='width:100%;border-radius:10px;margin-bottom:10px'>").join("")+(d.file?"<a class='btn' href='"+esc(d.file)+"' target='_blank' rel='noopener'>Open PDF ↗</a>":""))}
+P.docs.forEach(d=>{const b=E("button","📄 "+esc(d.title),"btn");b.onclick=()=>openD(d);$("#docs").append(b)});
+/* linkedin posts */
+P.linkedinPosts.forEach((u,i)=>{const a=E("a",'<span class="tag" style="background:#0a66c2;color:#fff;border:0">in</span><b> LinkedIn post '+String(i+1).padStart(2,"0")+'</b><div class="dt">Open on LinkedIn ↗</div>',"card");ext(a,u);a.setAttribute("aria-label","Open LinkedIn post "+(i+1)+" in a new tab");$("#lgrid").append(a)});
+/* resumes */
+function resumeList(){const w=E("div","<h3>Download resume</h3><p class='dt'>Updated "+esc(P.resumeUpdated)+". Choose the version closest to the role.</p>");
+P.resumes.forEach(r=>{const row=E("div","<div><b>"+esc(r.label)+"</b><div class='dt'>"+esc(r.note)+"</div></div>","dl"),b=E("a","","btn");
+const v=E("a","View","btn"),off=()=>{b.textContent="Not available";b.setAttribute("aria-disabled","true")},on=()=>{b.textContent="⬇ Download";b.className="btn p";b.href=r.url;b.setAttribute("download","");ext(v,r.url);row.insertBefore(v,b)};
+if(!r.url)off();else if(/^https?:/.test(location.protocol))fetch(r.url,{method:"HEAD"}).then(x=>x.ok?on():off()).catch(off);else on();row.append(b);w.append(row)});return w}
+$("#dr").onclick=()=>{show("");$("#dc").append(resumeList())};
+/* recruiter quick view */
+const qvHTML=()=>"<h3 style='margin-top:0'>Polugari Manohar</h3><p><b>AI/ML Engineer · Generative AI Developer · Agentic AI · RAG & LLM Applications · Python Developer</b></p><h4>Highest qualification</h4><p>MCA, Madanapalle Institute of Technology & Science (JNTUA), 2025, CGPA 8.69</p><h4>Relevant experience</h4><p>AI/ML Intern, Aventior Digital, Pune (Sep 2025 – Jun 2026)<br>Chatbot Developer Intern, ASVIX Innovations LLP, Remote (May – Sep 2025)</p><h4>Main skills</h4><p>Python, LLMs, RAG, LangGraph, LangChain, FastAPI, OCR and computer vision, vector databases, n8n</p><h4>Key projects</h4>"+li(P.projects.filter(p=>p.tier==="Featured").map(p=>p.title))+"<h4>Links</h4><p><a href='"+P.linkedin+"' target='_blank' rel='noopener'>LinkedIn</a> · <a href='"+P.github+"' target='_blank' rel='noopener'>GitHub</a> · <a href='mailto:"+P.email+"'>"+esc(P.email)+"</a></p>";
+$("#qv").innerHTML=qvHTML();$("#qv").append(resumeList());
+$("#rq").onclick=()=>{show(qvHTML());$("#dc").append(resumeList())};
+/* contact */
+const cm="mailto:"+P.email+"?subject="+encodeURIComponent("Opportunity for Polugari Manohar");
+[["Email",P.email,cm],["LinkedIn","Polugari Manohar",P.linkedin],["GitHub","polugarimanohar-ai",P.github]].forEach(([t,v,u])=>{const a=E("a","<h3>"+t+"</h3><div class='dt'>"+esc(v)+"</div>","card");a.href=u;if(u[0]=="h")ext(a,u);$("#cgrid").append(a)});
+$("#cme").href=cm;
+/* reveal, progress, active nav, hover glow */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08});document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+const nl=[...document.querySelectorAll("#lk a")],so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nl.forEach(l=>l.classList.toggle("act",l.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("section[id],header[id]").forEach(x=>so.observe(x));
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}});
+
+</script>
+<script>
+/* Progressive enhancements. If anything here fails, the site still works. */
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const EMAIL = "polugarimanohar8@gmail.com";
+  const $ = (s) => document.querySelector(s);
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+
+  // Rotating role line under the name
+  const h1 = $("#home h1");
+  if (h1) {
+    const el = make("div", { id: "role" });
+    h1.after(el);
+    const roles = ["I build RAG pipelines", "I build AI agents", "I build LLM apps", "I automate workflows"];
+    let r = 0, n = 0, step = 1;
+    (function type() {
+      if (calm) { el.textContent = roles[0]; return; }
+      el.textContent = roles[r].slice(0, n);
+      let wait = step > 0 ? 70 : 35;
+      if (n === roles[r].length && step > 0) { step = -1; wait = 1500; }
+      else if (n === 0 && step < 0) { step = 1; r = (r + 1) % roles.length; }
+      n += step;
+      setTimeout(type, wait);
+    })();
+  }
+
+  // Spotlight + 3D tilt on cards (mouse only)
+  if (fine && !calm) {
+    let last;
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest ? e.target.closest(".card") : null;
+      if (last && last !== card) last.style.transform = "";
+      last = card;
+      if (!card) return;
+      const b = card.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      card.style.setProperty("--mx", x + "px");
+      card.style.setProperty("--my", y + "px");
+      if (b.width < 500) card.style.transform = `perspective(900px) rotateX(${(0.5 - y / b.height) * 6}deg) rotateY(${(x / b.width - 0.5) * 6}deg) translateY(-4px)`;
+    }, { passive: true });
+  }
+
+  // Staggered card entrance and counting stats
+  if ("IntersectionObserver" in window && !calm && Element.prototype.animate) {
+    const enter = new IntersectionObserver((list) => list.filter((x) => x.isIntersecting).forEach((x, i) => {
+      x.target.animate([{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 600, delay: i * 90, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      enter.unobserve(x.target);
+    }));
+    const watch = () => document.querySelectorAll(".card:not([data-in]), .it:not([data-in])").forEach((c) => { c.dataset.in = 1; enter.observe(c); });
+    watch();
+    const grid = $("#sgrid");
+    if (grid) new MutationObserver(watch).observe(grid, { childList: true });
+
+    document.querySelectorAll("#stats b").forEach((b) => {
+      const suffix = b.textContent.includes("+") ? "+" : "", end = parseFloat(b.textContent), digits = b.textContent.includes(".") ? 2 : 0, start = performance.now();
+      (function tick(now) {
+        const p = Math.min(Math.max((now - start) / 1200, 0), 1);
+        b.textContent = (end * p).toFixed(digits) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    });
+  }
+
+  // "Hire me" button: quick answers for recruiters
+  const answers = {
+    "Why hire you?": "13+ months of AI/ML internship experience, hands-on RAG and agent work, and projects built with Python, LangGraph and FastAPI. MCA, CGPA 8.69.",
+    "RAG experience?": "At ASVIX I contributed to a RAG chatbot for IGNOU's MCJ programme, assisting with Pinecone vector search and hybrid BM25 retrieval.",
+    "Internships?": "AI/ML Intern at Aventior Digital, Pune (Sep 2025 to Jun 2026) and Chatbot Developer Intern at ASVIX Innovations LLP (May to Sep 2025).",
+    "Which roles?": "AI/ML engineering, generative AI, agentic AI, LLM/RAG development and Python development.",
+  };
+  const dialog = make("dialog", { id: "ask" });
+  if (!dialog.showModal) return;
+  dialog.setAttribute("aria-label", "Recruiter questions");
+  const chips = make("div", { className: "row" });
+  const out = make("p", { id: "ans", textContent: "Pick a question." });
+  out.setAttribute("aria-live", "polite");
+  Object.entries(answers).forEach(([q, a]) => chips.append(make("button", { className: "btn", textContent: q, onclick: () => { out.textContent = a; } })));
+  const actions = make("div", { className: "row" });
+  const copy = make("button", { className: "btn p", textContent: "Copy email", onclick: async () => {
+    try { await navigator.clipboard.writeText(EMAIL); copy.textContent = "Copied"; }
+    catch { copy.textContent = EMAIL; }
+  } });
+  actions.append(copy,
+    make("a", { className: "btn", textContent: "Email me", href: "mailto:" + EMAIL }),
+    make("button", { className: "btn", textContent: "Close", onclick: () => dialog.close() }));
+  dialog.append(make("h3", { textContent: "Recruiting? Ask me" }), chips, out, actions);
+  document.body.append(dialog, make("button", { id: "hire", className: "btn p", textContent: "Hire me", onclick: () => dialog.showModal() }));
+})();
+
+</script>
+<style id="nav-upgrade">
+#lk a{padding:6px 10px;border-radius:999px;transition:background .25s,color .25s}
+#lk a:hover,#lk a.act{background:linear-gradient(90deg,rgba(79,140,255,.25),rgba(155,107,255,.25));color:var(--tx)}
+@media(min-width:901px){#lk a[href="#github"],#lk a[href="#linkedin"],#lk a[href="#achievements"]{display:none}}
+#dots{position:fixed;right:16px;top:50%;translate:0 -50%;z-index:35;display:none;flex-direction:column;gap:12px}
+#dots a{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:12px}
+#dots span{opacity:0;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;transition:opacity .2s}
+#dots i{width:10px;height:10px;border-radius:999px;border:2px solid var(--a);transition:height .25s,background .25s}
+#dots a:hover span,#dots a:focus-visible span{opacity:1}
+#dots a.on i{height:26px;background:linear-gradient(var(--a),var(--b))}
+@media(min-width:1240px){#dots{display:flex}}
+#tabbar{display:none}
+#up{position:fixed;left:18px;bottom:18px;z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+#up.show{opacity:1;pointer-events:auto}
+@media(max-width:700px){
+#tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;justify-content:space-around;background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:6px}
+#tabbar a{flex:1;text-align:center;font-size:11px;padding:4px;border-radius:12px;color:var(--mu)}
+#tabbar b{display:block;font-size:18px}#tabbar a.on{color:var(--tx);background:rgba(79,140,255,.22)}
+body{padding-bottom:80px}#hire,#up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+main h2{position:relative;padding-bottom:12px}
+main h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+.card:hover,.it:hover{border-color:var(--a)}
+.it{transition:translate .25s,border-color .25s}.it:hover{translate:6px 0}
+.tag{transition:translate .2s,box-shadow .2s}.tag:hover{translate:0 -2px;box-shadow:0 4px 14px rgba(79,140,255,.35)}
+::selection{background:var(--b);color:#fff}
+</style>
+<script>
+(() => {
+  const items = [["home","Home","⌂"],["about","About"],["skills","Skills","✦"],["experience","Experience","▤"],["projects","Projects","◆"],["github","GitHub"],["education","Education"],["achievements","Achievements"],["linkedin","LinkedIn"],["contact","Contact","✉"]]
+    .filter(([id]) => document.getElementById(id));
+  const make = (tag, id, label) => { const el = document.createElement(tag); el.id = id; if (label) el.setAttribute("aria-label", label); document.body.append(el); return el; };
+  const dots = make("nav", "dots", "Sections"), bar = make("nav", "tabbar", "Quick sections");
+  // Their stylesheet styles every <nav> as the floating top bar, so reset that here
+  for (const n of [dots, bar]) Object.assign(n.style, { transform: "none", width: "auto" });
+  Object.assign(dots.style, { left: "auto", background: "none", border: "0", backdropFilter: "none" });
+  bar.style.top = "auto";
+  items.forEach(([id, name, icon]) => {
+    dots.insertAdjacentHTML("beforeend", `<a href="#${id}"><span>${name}</span><i></i></a>`);
+    if (icon) bar.insertAdjacentHTML("beforeend", `<a href="#${id}"><b aria-hidden="true">${icon}</b>${name}</a>`);
+  });
+  const up = make("button", "up", "Back to top");
+  up.className = "btn"; up.textContent = "↑"; up.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+  const update = () => {
+    let current = items[0][0];
+    items.forEach(([id]) => { if (document.getElementById(id).getBoundingClientRect().top < innerHeight * 0.4) current = id; });
+    document.querySelectorAll("#dots a, #tabbar a").forEach((a) => a.classList.toggle("on", a.hash === "#" + current));
+    up.classList.toggle("show", scrollY > 600);
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+})();
+</script>
 </body>
 </html>
