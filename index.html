@@ -979,5 +979,73 @@ main h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4p
   if (location.hash === "#chat") show(true); // shareable link: …github.io/#chat
 })();
 </script>
+<style id="chat-pro">
+#chat.pro{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;inset:12px;width:auto;height:auto}
+#chat.pro[hidden]{display:none}
+#side{grid-row:1/-1;display:flex;flex-direction:column;gap:4px;padding:12px;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd)}
+#side a,#side button{display:flex;gap:10px;align-items:center;padding:9px 12px;border:0;border-radius:10px;background:none;color:var(--tx);font:500 .92rem Inter,sans-serif;text-align:left;cursor:pointer}
+#side a:hover,#side button:hover{background:var(--card)}
+#side .new{border:1px solid var(--bd);margin-bottom:10px}
+#side small{color:var(--mu);padding:12px 12px 4px}
+#chat.pro>header,#chat.pro>#log,#chat.pro>#sug,#chat.pro>form{grid-column:2}
+#chat.pro>header{gap:10px}#chat.pro header b{margin-right:auto}#tog{display:none}
+#chat.pro #log{padding:20px max(16px,calc((100% - 720px)/2));gap:18px}
+#chat.pro .msg.bot{position:relative;background:none;border:0;margin-left:42px;max-width:calc(100% - 42px);font-size:1rem}
+#chat.pro .msg.bot::before{content:"✦";position:absolute;left:-42px;top:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+#chat.pro .msg.me{background:var(--card);color:var(--tx);border:1px solid var(--bd);max-width:75%}
+#hello{margin:auto 0 0;text-align:center;font:700 clamp(1.4rem,3vw,2rem) "Space Grotesk",sans-serif}
+#chat.pro #sug{flex-wrap:wrap;justify-content:center;padding:0 16px 12px}
+#chat.pro form{border:1px solid var(--bd);border-radius:999px;margin:0 auto 14px;width:min(720px,calc(100% - 24px));padding:6px 6px 6px 10px;background:var(--bg)}
+#chat.pro form input{border:0;background:none;outline:0}
+#chat.pro form:focus-within{border-color:var(--a);box-shadow:0 0 0 3px rgba(79,140,255,.25)}
+#chat.pro form .btn{width:42px;height:42px;padding:0;border-radius:50%;justify-content:center}
+.typing::after{content:"▍";animation:blink .8s steps(1) infinite}
+@media(max-width:700px){#chat.pro{inset:0;border-radius:0;grid-template-columns:minmax(0,1fr)}#chat.pro>header,#chat.pro>#log,#chat.pro>#sug,#chat.pro>form{grid-column:1}#side{display:none}#chat.side #side{display:flex;position:absolute;z-index:2;top:58px;bottom:0;left:0;width:240px}#tog{display:inline-flex}#chat.pro #sug{flex-wrap:nowrap;justify-content:flex-start}}
+</style>
+<script>
+(() => {
+  const chat = document.getElementById("chat");
+  if (!chat) return;
+  const log = chat.querySelector("#log"), input = chat.querySelector("input"), header = chat.querySelector("header");
+  chat.classList.add("pro");
+  chat.querySelector("form .btn").textContent = "↑";
+  chat.querySelector("form .btn").setAttribute("aria-label", "Send");
+
+  const side = document.createElement("nav");
+  side.id = "side"; side.setAttribute("aria-label", "Chat navigation");
+  // The site styles every <nav> as its floating top bar, so reset that
+  Object.assign(side.style, { position: "", top: "auto", left: "auto", transform: "none", width: "auto", borderRadius: "0", backdropFilter: "none" });
+  const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
+  const close = () => { chat.hidden = true; chat.classList.remove("side"); };
+
+  const hello = el("p", "How can I help you hire?", { id: "hello" });
+  log.prepend(hello);
+  side.append(el("button", "＋ New chat", { type: "button", className: "new", onclick: () => {
+    [...log.querySelectorAll(".msg")].slice(1).forEach((m) => m.remove());
+    hello.hidden = false; chat.classList.remove("side"); input.focus();
+  } }), el("small", "Go to"));
+  [["home", "⌂ Home"], ["about", "👤 About"], ["skills", "✦ Skills"], ["experience", "▤ Experience"], ["projects", "◆ Projects"], ["github", "⌘ GitHub repos"], ["education", "🎓 Education"], ["achievements", "🏆 Achievements"], ["contact", "✉ Contact"]]
+    .filter(([id]) => document.getElementById(id))
+    .forEach(([id, name]) => side.append(el("a", name, { href: "#" + id, onclick: close })));
+  side.append(el("small", "Quick actions"), el("button", "⬇ Resume", { type: "button", onclick: () => { close(); document.getElementById("dr").click(); } }));
+  chat.prepend(side);
+  header.prepend(el("button", "☰", { type: "button", id: "tog", className: "btn", ariaLabel: "Menu", onclick: () => chat.classList.toggle("side") }));
+
+  // Typing effect for new answers; the links appear with the message
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach((m) => {
+    if (!m.classList || !m.classList.contains("msg")) return;
+    if (m.classList.contains("me")) { hello.hidden = true; return; }
+    const node = m.firstChild, full = node ? node.textContent : "";
+    if (calm || !full) return;
+    let n = 0;
+    node.textContent = ""; m.classList.add("typing");
+    const timer = setInterval(() => {
+      n += 4; node.textContent = full.slice(0, n); log.scrollTop = log.scrollHeight;
+      if (n >= full.length) { clearInterval(timer); m.classList.remove("typing"); }
+    }, 16);
+  }))).observe(log, { childList: true });
+})();
+</script>
 </body>
 </html>
