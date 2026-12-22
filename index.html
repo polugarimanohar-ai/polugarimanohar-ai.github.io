@@ -786,5 +786,198 @@ main h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4p
   update();
 })();
 </script>
+<style id="resume-rows">
+.dl{display:flex;align-items:center;gap:12px}
+.dl>div:first-child{flex:1;min-width:0}
+.dl>.btn{min-width:128px;justify-content:center;text-align:center}
+@media(max-width:560px){.dl{flex-wrap:wrap}.dl>div:first-child{flex-basis:100%}.dl>.btn{flex:1}}
+</style>
+<style id="ai-nav">
+#aib{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0;white-space:nowrap}
+#ainav{width:min(560px,calc(100% - 24px))}
+#ainav input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);font:inherit}
+#ainav .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.hit{outline:2px solid var(--c);outline-offset:4px;box-shadow:0 0 30px rgba(34,211,238,.35)}
+#home{position:relative;isolation:isolate}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.45;pointer-events:none}
+</style>
+<script>
+(() => {
+  const topics = [
+    ["✦ Generative AI", /generative|llm|groq/i, "projects"],
+    ["🔎 RAG", /\brag\b|retriev|pinecone|bm25/i, "experience"],
+    ["🤖 AI Agents", /agent|langgraph/i, "projects"],
+    ["👁 Vision and OCR", /ocr|yolo|opencv|vision/i, "projects"],
+    ["⚡ Automation", /n8n|automat/i, "projects"],
+    ["🐍 Python APIs", /fastapi|flask|rest api/i, "experience"],
+  ];
+  const actions = document.querySelector("nav .wrap > .row");
+  const dialog = document.createElement("dialog");
+  if (actions && dialog.showModal) {
+    dialog.id = "ainav";
+    dialog.setAttribute("aria-label", "AI topic navigator");
+    dialog.innerHTML = '<h3 style="margin-top:0">✦ AI Navigator</h3><form><input placeholder="Type a topic, e.g. RAG, agents, OCR" aria-label="Topic"></form><div class="chips"></div><p class="dt" aria-live="polite">Pick a topic to jump to my related work.</p><button type="button" class="btn">Close</button>';
+    const input = dialog.querySelector("input"), chips = dialog.querySelector(".chips"), note = dialog.querySelector("p");
+    const go = (pattern, section) => {
+      const found = [...document.querySelectorAll("#experience .it, #pgrid > *, #github .card")].filter((el) => pattern.test(el.textContent));
+      const target = found.find((el) => el.closest("#" + section)) || found[0];
+      if (!target) { note.textContent = "No match yet. Try RAG, agents, OCR or Python."; return; }
+      dialog.close();
+      document.querySelectorAll(".hit").forEach((el) => el.classList.remove("hit"));
+      found.forEach((el) => el.classList.add("hit"));
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => found.forEach((el) => el.classList.remove("hit")), 4000);
+    };
+    topics.forEach(([name, pattern, section]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn"; b.textContent = name;
+      b.onclick = () => go(pattern, section);
+      chips.append(b);
+    });
+    dialog.querySelector("form").onsubmit = (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      const known = topics.find(([name, pattern]) => pattern.test(q) || name.toLowerCase().includes(q.toLowerCase()));
+      go(known ? known[1] : new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), known ? known[2] : "projects");
+    };
+    dialog.querySelector("p ~ button").onclick = () => dialog.close();
+    const open = () => { if (!document.querySelector("dialog[open]")) { dialog.showModal(); input.focus(); } };
+    const button = document.createElement("button");
+    button.id = "aib"; button.className = "btn"; button.textContent = "✦ AI"; button.title = "AI Navigator (Ctrl+K)";
+    button.setAttribute("aria-label", "Open AI navigator");
+    button.onclick = open;
+    actions.prepend(button);
+    document.body.append(dialog);
+    addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); } });
+  }
+
+  // Neural network background behind the intro
+  const hero = document.getElementById("home");
+  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "net"; canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext && canvas.getContext("2d");
+  if (!ctx) return;
+  hero.prepend(canvas);
+  const nodes = Array.from({ length: 45 }, () => ({ x: Math.random(), y: Math.random(), dx: (Math.random() - 0.5) / 2500, dy: (Math.random() - 0.5) / 2500 }));
+  (function draw() {
+    const w = (canvas.width = canvas.clientWidth), h = (canvas.height = canvas.clientHeight);
+    ctx.fillStyle = "#22d3ee";
+    nodes.forEach((n, i) => {
+      n.x += n.dx; n.y += n.dy;
+      if (n.x < 0 || n.x > 1) n.dx *= -1;
+      if (n.y < 0 || n.y > 1) n.dy *= -1;
+      ctx.beginPath(); ctx.arc(n.x * w, n.y * h, 2, 0, 7); ctx.fill();
+      nodes.slice(i + 1).forEach((m) => {
+        const d = Math.hypot((n.x - m.x) * w, (n.y - m.y) * h);
+        if (d < 140) {
+          ctx.strokeStyle = `rgba(120,150,255,${1 - d / 140})`;
+          ctx.beginPath(); ctx.moveTo(n.x * w, n.y * h); ctx.lineTo(m.x * w, m.y * h); ctx.stroke();
+        }
+      });
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Polugari Manohar","url":"https://polugarimanohar-ai.github.io/","jobTitle":"AI/ML Engineer","knowsAbout":["Generative AI","RAG","AI Agents","LangChain","LangGraph","LLM","FastAPI","Python","OCR","Computer Vision"]}</script>
+<style id="bot-style">
+#hire{display:none}
+#cbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:46}
+#chat{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100% - 24px));height:min(560px,70vh);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+#chat[hidden]{display:none}
+#chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bd)}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-line;font-size:.93rem}
+.msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--bd)}
+.msg.me{align-self:flex-end;background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+.msg a{display:inline-block;margin:6px 10px 0 0;text-decoration:underline;font-weight:600}
+#sug{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}#sug button{white-space:nowrap;font-size:.8rem;padding:6px 12px}
+#chat form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd)}
+#chat input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+@media(max-width:700px){#cbtn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#chat{right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px));height:min(520px,60vh)}}
+</style>
+<script>
+(() => {
+  const EMAIL = "polugarimanohar8@gmail.com";
+  const LINKS = { email: ["Email me", "mailto:" + EMAIL], linkedin: ["LinkedIn", "https://www.linkedin.com/in/polugari-manohar-2995a328b"], github: ["GitHub", "https://github.com/polugarimanohar-ai"] };
+  const clean = (el) => el.innerText ? el.innerText.trim() : el.textContent.replace(/\s+/g, " ").trim();
+  const all = (s) => [...document.querySelectorAll(s)];
+  // Details are read from the page, so the assistant stays current when the page changes
+  const titles = () => all("#pgrid h3").map(clean);
+  const skills = () => all("#sgrid > *").map(clean).join("\n");
+  const blocks = all("#about p, #about li, #experience .it, #pgrid > *, #github .card, #education .it, #achievements .card");
+
+  const intents = [
+    [/resume|\bcv\b/i, () => ["You can view or download the resume version closest to your role.", [["Open resumes", () => document.getElementById("dr").click()]]]],
+    [/contact|email|reach|hire him|interview|phone|call/i, () => ["The quickest way to reach Manohar is email or LinkedIn.\n" + EMAIL, [LINKS.email, LINKS.linkedin]]],
+    [/why.*(hire|you|him)|strength|summary|about|who/i, () => ["MCA graduate (CGPA 8.69) with 13+ months of AI/ML internship experience, hands-on with RAG, AI agents, OCR and FastAPI.", [LINKS.github, LINKS.email]]],
+    [/experience|intern|work(ed)?\b|company|month|fresher/i, () => ["13+ months of internship experience:\n• AI/ML Intern, Aventior Digital, Pune (Sep 2025 to Jun 2026)\n• Chatbot Developer Intern, ASVIX Innovations LLP, remote (May to Sep 2025)", [["Show on page", "#experience"]]]],
+    [/skill|stack|tech|tools|language|know/i, () => [skills() || "Python, LLMs, RAG, AI agents, FastAPI and OCR.", [["Show on page", "#skills"]]]],
+    [/project|built|portfolio|github/i, () => ["Projects:\n• " + titles().join("\n• "), [["Show on page", "#projects"], LINKS.github]]],
+    [/educat|degree|mca|cgpa|college|qualif/i, () => ["MCA, Madanapalle Institute of Technology & Science (JNTUA), 2025, CGPA 8.69\nB.Sc Computer Science, Lepakshi Degree College, 2023, CGPA 7.35", []]],
+    [/certif|course|ccna/i, () => ["CCNA, Cisco Cybersecurity, Scrimba AI Agents, Infosys Prompt Engineering, ExcelR Python and SQL, NASSCOM and Tata Data Visualisation.", []]],
+    [/role|position|looking|open to/i, () => ["Open to AI/ML engineering, generative AI, agentic AI, LLM/RAG and Python development roles.", [LINKS.email]]],
+    [/location|where|based|relocat|remote/i, () => ["Based in Andhra Pradesh, India. Please ask by email about relocation or remote work.", [LINKS.email]]],
+    [/salary|ctc|notice|join|availab/i, () => ["That isn't listed here. Please ask Manohar directly.", [LINKS.email, LINKS.linkedin]]],
+    [/^(hi|hello|hey)\b/i, () => ["Hello! Ask me about experience, skills, projects, education, resume or contact details.", []]],
+  ];
+
+  function reply(q) {
+    const words = q.toLowerCase().match(/[a-z0-9+#.]{3,}/g) || [];
+    const specific = words.filter((w) => !/^(the|and|you|your|have|has|does|did|with|any|what|tell|about|experience|project|projects|work|worked|skill|skills|know|used)$/.test(w));
+    const found = specific.map((w) => blocks.find((b) => b.textContent.toLowerCase().includes(w))).find(Boolean);
+    const hit = intents.find(([p]) => p.test(q));
+    // A named technology ("Pinecone", "YOLO") beats a general intent
+    if (found && (!hit || /experience|project|know|used|worked/i.test(q))) {
+      const text = clean(found);
+      return ["Here is what the portfolio says:\n" + (text.length > 320 ? text.slice(0, 320) + "…" : text), [["Show on page", () => found.scrollIntoView({ behavior: "smooth", block: "center" })]]];
+    }
+    // Don't answer "do you know X?" with a generic list when X isn't on the page
+    const asked = q.match(/(?:do you know|does he know|experience (?:with|in)|know about|used)\s+([a-z0-9+#.\-]{2,})/i);
+    if (asked && !found && !document.querySelector("main").textContent.toLowerCase().includes(asked[1].toLowerCase().replace(/\.$/, ""))) {
+      return [asked[1] + " isn't listed in this portfolio. Please ask Manohar directly.", [LINKS.email, LINKS.linkedin]];
+    }
+    return hit ? hit[1]() : ["I couldn't find that in Manohar's portfolio. Please ask him directly.", [LINKS.email, LINKS.linkedin]];
+  }
+
+  const chat = document.createElement("div");
+  chat.id = "chat"; chat.hidden = true; chat.setAttribute("role", "dialog"); chat.setAttribute("aria-label", "Portfolio assistant");
+  chat.innerHTML = '<header><b>✦ Ask about Manohar</b><button type="button" class="btn" aria-label="Close chat">✕</button></header><div id="log" aria-live="polite"></div><div id="sug"></div><form><input placeholder="Ask about skills, experience…" aria-label="Your question" maxlength="200"><button class="btn p">Send</button></form>';
+  const open = document.createElement("button");
+  open.id = "cbtn"; open.className = "btn p"; open.textContent = "💬 Chat";
+  document.body.append(chat, open);
+  const log = chat.querySelector("#log"), input = chat.querySelector("input");
+  const add = (who, text, actions = []) => {
+    const m = document.createElement("div");
+    m.className = "msg " + who; m.textContent = text;
+    if (actions.length) m.append(document.createElement("br"));
+    actions.forEach(([label, to]) => {
+      const a = document.createElement("a");
+      a.textContent = label;
+      a.href = typeof to === "string" ? to : "#";
+      if (typeof to === "function") a.onclick = (e) => { e.preventDefault(); to(); };
+      else if (to.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+      m.append(a);
+    });
+    log.append(m);
+    log.scrollTop = log.scrollHeight;
+  };
+  const ask = (q) => { add("me", q); add("bot", ...reply(q)); };
+  ["Why hire him?", "Experience", "Skills", "Projects", "Resume", "Contact"].forEach((q) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = q; b.onclick = () => ask(q);
+    chat.querySelector("#sug").append(b);
+  });
+  const show = (state) => { chat.hidden = !state; if (state) input.focus(); };
+  open.onclick = () => show(chat.hidden);
+  chat.querySelector("header button").onclick = () => show(false);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
+  chat.querySelector("form").onsubmit = (e) => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ""; ask(q); } };
+  add("bot", "Hi! I answer questions about Manohar's experience, skills and projects. I only use details from this portfolio.");
+  if (location.hash === "#chat") show(true); // shareable link: …github.io/#chat
+})();
+</script>
 </body>
 </html>
