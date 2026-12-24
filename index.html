@@ -1,1051 +1,285 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<title>Polugari Manohar | AI/ML Engineer & Generative AI Developer</title>
-
-<meta name="description" content="Portfolio of Polugari Manohar: AI/ML Engineer, Generative AI Developer, Agentic AI, RAG & LLM applications and Python developer. MCA graduate from India.">
-
-<meta property="og:title" content="Polugari Manohar | AI/ML Engineer & Generative AI Developer">
-<meta property="og:description" content="LLM, RAG, AI agents, OCR and Python projects.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="profile.jpg">
-
-<meta name="theme-color" content="#060914">
-
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Polugari Manohar","jobTitle":"AI/ML Engineer","sameAs":["https://www.linkedin.com/in/polugari-manohar-2995a328b","https://github.com/polugarimanohar-ai"],"alumniOf":"Madanapalle Institute of Technology & Science"}
-</script>
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f8cff'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EPM%3C/text%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
-<style>
-:root{--bg:#060914;--bg2:#0b1124;--tx:#eaf0ff;--mu:#9aa6cc;--card:rgba(255,255,255,.045);--bd:rgba(140,160,255,.16);--a:#4f8cff;--b:#9b6bff;--c:#22d3ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=light]{--bg:#f4f6ff;--bg2:#e8ecff;--tx:#0b1230;--mu:#4a557f;--card:rgba(255,255,255,.8);--bd:rgba(60,80,200,.18);--c:#0891b2;color-scheme:light}
-:root[data-theme=dark]{--bg:#060914;--bg2:#0b1124;--tx:#eaf0ff;--mu:#9aa6cc;--card:rgba(255,255,255,.045);--bd:rgba(140,160,255,.16);--c:#22d3ee;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,.grad,.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 20px}
-section{padding:84px 0;position:relative}h2{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px}
-.sub{color:var(--mu);margin:0 0 30px;max-width:640px}
-.grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{font:600 .75rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:50}
-nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));z-index:40;border:1px solid var(--bd);border-radius:999px;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px;padding:0 10px 0 20px}
-nav .links{display:flex;gap:4px;font-size:.88rem;color:var(--mu)}nav .links a{padding:6px 11px;border-radius:99px;transition:.2s}nav .links a:hover,nav .links a.act{color:var(--tx);background:var(--card)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 .9rem Inter,sans-serif;cursor:pointer;transition:.25s}
-.btn:hover{transform:translateY(-2px);border-color:var(--a)}
-.btn.p,.tabs .btn.on{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#fff;box-shadow:0 8px 28px rgba(79,140,255,.35)}
-.btn[aria-disabled=true]{opacity:.5;pointer-events:none}nav .btn{padding:8px 14px}#menu{display:none}
-@media(max-width:900px){nav .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;padding:12px}nav .links.open{display:flex}#menu{display:inline-flex}#rq{display:none}}
-#hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 40px;background:var(--bg)}
-#hero:before,#hero:after{content:"";position:absolute;width:540px;height:540px;border-radius:50%;filter:blur(90px);opacity:.45;animation:fl 14s ease-in-out infinite alternate}
-#hero:before{background:var(--b);top:-160px;right:-120px}#hero:after{background:var(--a);bottom:-200px;left:-160px;animation-delay:-6s}
-@keyframes fl{to{transform:translate(40px,30px) scale(1.12)}}
-#cv{position:absolute;inset:0;width:100%;height:100%}
-.hg{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}@media(max-width:860px){.hg{grid-template-columns:1fr}}
-h1{font-size:clamp(2.2rem,6.2vw,4rem);line-height:1.05;margin:6px 0 18px;letter-spacing:-.02em}
-.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.tag{display:inline-block;font-size:.78rem;padding:4px 12px;border:1px solid var(--bd);border-radius:99px;color:var(--mu);margin:0 6px 6px 0;background:var(--card)}
-.ph{aspect-ratio:1;max-width:320px;margin:auto;border-radius:32px;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:.85rem;padding:20px;position:relative;overflow:hidden;border:1px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--a),var(--b),var(--c)) border-box;box-shadow:0 30px 80px rgba(79,140,255,.25)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.stats{display:grid;gap:14px;position:relative;z-index:2}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;text-align:center;backdrop-filter:blur(12px)}
-.stat b{display:block;font:700 2rem "Space Grotesk",sans-serif;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{color:var(--mu);font-size:.85rem}
-.marq{overflow:hidden;margin:44px 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-#marq{display:flex;gap:12px;width:max-content;animation:mq 50s linear infinite}#marq span{padding:8px 16px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mu);white-space:nowrap;font-size:.88rem}
-@keyframes mq{to{transform:translateX(-50%)}}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px;transition:.3s;backdrop-filter:blur(10px)}
-.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0),rgba(130,150,255,.2),transparent 60%)}
-.card:hover{transform:translateY(-5px);border-color:var(--a);box-shadow:0 20px 50px rgba(79,140,255,.15)}.card:hover:before{opacity:1}
-.card h3{margin:0 0 8px;font-size:1.1rem}
-.tl{border-left:2px solid var(--bd);margin-left:10px;padding-left:28px}.tl .it{position:relative;margin-bottom:26px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px 22px}
-.tl .it:before{content:"";position:absolute;left:-39px;top:24px;width:16px;height:16px;border-radius:50%;background:linear-gradient(var(--a),var(--b));box-shadow:0 0 0 5px rgba(79,140,255,.2)}
-.tl h3{margin:0}.org{color:var(--c);font-weight:600}.dt{color:var(--mu);font-size:.85rem}.tl ul{margin:10px 0 0;padding-left:18px}.tl li{margin:3px 0}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.note{font-size:.82rem;color:var(--mu);border:1px dashed var(--bd);border-radius:12px;padding:10px 14px;margin-top:12px}
-.rv{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-dialog{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:24px;max-width:680px;width:calc(100% - 28px);max-height:88vh;overflow:auto;padding:26px}
-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(5px)}dialog h3{margin-top:0}dialog h4{margin:16px 0 4px;color:var(--c)}
-.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{padding:6px 11px;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-size:.8rem}.flow i{color:var(--b)}
-input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
-label{font-size:.85rem;color:var(--mu);display:block;margin:12px 0 4px}.err{color:#f87171;font-size:.8rem;min-height:1em}.hp{position:absolute;left:-9999px}.ok{color:#34d399}.no{color:#f59e0b}
-footer{padding:40px 0;text-align:center;color:var(--mu);font-size:.85rem;border-top:1px solid var(--bd)}
-:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--bg2);padding:8px 14px;border-radius:8px}
-section.alt{background:var(--bg2)}#hero:before,#hero:after,#home:before,#home:after{opacity:.28}
-#home{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 0 40px;position:relative}
-#home:before,#home:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(100px);animation:fl 14s ease-in-out infinite alternate}
-#home:before{background:var(--b);top:-160px;right:-120px}#home:after{background:var(--a);bottom:-200px;left:-160px;animation-delay:-6s}
-.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--c);margin-bottom:6px}
-.facts{list-style:none;margin:0;padding:0}.facts li{padding:7px 0;border-bottom:1px solid var(--bd)}.facts li:last-child{border:0}
-.stats{grid-template-columns:repeat(3,1fr);margin-top:26px}
-.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}.dl:last-child{border:0}
-
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(35% 35% at 20% 20%,rgba(79,140,255,.18),transparent),radial-gradient(30% 30% at 80% 30%,rgba(155,107,255,.16),transparent),radial-gradient(30% 30% at 50% 85%,rgba(34,211,238,.12),transparent);animation:aurora 18s ease-in-out infinite alternate}
-@keyframes aurora{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
-.btn{position:relative;overflow:hidden;transition:translate .2s,box-shadow .25s,border-color .25s}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
-.btn:hover::after{left:130%}.btn:hover{box-shadow:0 8px 28px rgba(79,140,255,.35)}.btn:active{scale:.96}
-.card{background-image:radial-gradient(280px circle at var(--mx,-500px) var(--my,-500px),rgba(79,140,255,.18),transparent 70%);transition:transform .25s ease-out,border-color .25s,box-shadow .25s}
-.card:hover{box-shadow:0 18px 40px rgba(20,30,90,.3)}
-#role{font:700 clamp(1.2rem,3vw,1.7rem) "Space Grotesk",sans-serif;color:var(--c);min-height:1.6em;margin-top:12px}
-#role::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-#photo img{animation:float 6s ease-in-out infinite}@keyframes float{50%{translate:0 -10px}}
-#hire{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45}
-#ask{max-width:min(520px,calc(100% - 24px))}
-#ask .row{flex-wrap:wrap;gap:8px}#ans{min-height:5em;border-left:3px solid var(--a);padding-left:14px}
-@media(prefers-reduced-motion:reduce){body::before,#photo img,#role::after{animation:none}.btn::after{display:none}}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Polugari Manohar — AI/ML Engineer and Generative AI Developer building agentic AI, RAG, document intelligence and Python applications.">
+  <meta property="og:title" content="Polugari Manohar | AI/ML & Generative AI Engineer">
+  <meta property="og:description" content="Selected AI projects, experience, technical skills and contact information.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="profile.jpg">
+  <title>Polugari Manohar | AI/ML & Generative AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c6cff'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial'%3EMP%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#090d18;--bg2:#0e1423;--panel:rgba(18,26,44,.78);--panel2:#111a2c;--text:#edf2ff;--muted:#a4afc4;--line:rgba(164,180,211,.16);--accent:#9b8cff;--accent2:#53d7d0;--accent3:#8bb8ff;--shadow:0 24px 70px rgba(0,0,0,.28);--nav:rgba(9,13,24,.78)}
+    html[data-theme="light"]{--bg:#f4f6fb;--bg2:#eaf0fa;--panel:rgba(255,255,255,.82);--panel2:#fff;--text:#172033;--muted:#5c6880;--line:rgba(35,55,90,.14);--accent:#6955e8;--accent2:#078f89;--accent3:#326fd1;--shadow:0 20px 60px rgba(30,50,90,.10);--nav:rgba(244,246,251,.82)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--accent);color:white}
+    body:before,body:after{content:"";position:fixed;z-index:-1;width:38rem;height:38rem;border-radius:50%;filter:blur(110px);opacity:.14;pointer-events:none}body:before{background:var(--accent);top:-18rem;right:-12rem}body:after{background:var(--accent2);bottom:-24rem;left:-16rem}
+    .progress{position:fixed;z-index:100;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}.section{padding:104px 0}.section.alt{background:linear-gradient(180deg,transparent,rgba(120,140,190,.035),transparent)}.eyebrow,.mono{font-family:"DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem;color:var(--accent2)}.section-head{max-width:720px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.055em;line-height:1.12;margin:10px 0 14px}.section-head p{color:var(--muted);margin:0}
+    .gradient{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}.topbar{position:fixed;z-index:90;top:0;left:0;right:0;background:var(--nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:-.06em;font-size:1.1rem}.brand span{color:var(--accent2)}.navlinks{display:flex;align-items:center;gap:22px}.navlinks a{font-size:.82rem;color:var(--muted);transition:.2s}.navlinks a:hover,.navlinks a.active{color:var(--text)}.navactions{display:flex;align-items:center;gap:9px}.iconbtn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);width:40px;height:40px;border-radius:13px;cursor:pointer}.menu-btn{display:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700;font-size:.88rem;transition:transform .2s,border-color .2s,background .2s;cursor:pointer}.btn:hover{transform:translateY(-3px);border-color:var(--accent)}.btn.primary{border:0;background:linear-gradient(105deg,var(--accent),#6d83f5);color:white;box-shadow:0 10px 28px rgba(117,102,240,.22)}.btn.small{padding:9px 12px;font-size:.8rem}
+    .hero{min-height:760px;padding:142px 0 88px;display:grid;align-items:center}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:58px;align-items:center}.availability{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-size:.78rem;color:var(--muted)}.dot{width:8px;height:8px;background:#4ed5a0;border-radius:50%;box-shadow:0 0 0 5px rgba(78,213,160,.12)}h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.99;letter-spacing:-.075em;margin:24px 0 18px}.hero-role{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:700;letter-spacing:-.03em}.hero-copy{max-width:690px;color:var(--muted);font-size:1.02rem;margin:22px 0 28px}.hero-actions{display:flex;flex-wrap:wrap;gap:11px}.hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;color:var(--muted);font-size:.8rem}.hero-meta span{display:flex;align-items:center;gap:8px}.hero-meta b{color:var(--text);font-weight:700}
+    .profile-card{position:relative;padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),rgba(100,120,180,.07));border-radius:28px;box-shadow:var(--shadow);transform:rotate(2deg)}.profile-frame{aspect-ratio:4/4.5;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#242c4b,#101829);display:grid;place-items:center}.profile-frame img{width:100%;height:100%;object-fit:cover}.profile-fallback{font-size:5rem;font-weight:800;letter-spacing:-.1em;color:white}.profile-caption{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 2px;gap:10px}.profile-caption strong{display:block}.profile-caption small{color:var(--muted)}.floating-chip{position:absolute;padding:10px 13px;border:1px solid var(--line);background:var(--panel2);border-radius:13px;box-shadow:var(--shadow);font-size:.76rem;font-weight:800}.chip-one{top:16%;left:-44px}.chip-two{bottom:19%;right:-36px}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:64px}.metric{padding:18px 20px;border:1px solid var(--line);background:var(--panel);border-radius:17px}.metric strong{display:block;font-size:1.7rem;letter-spacing:-.06em}.metric span{color:var(--muted);font-size:.76rem}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.panel{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.panel p{color:var(--muted);margin:0 0 14px}.panel p:last-child{margin-bottom:0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}.fact{padding:14px;border-radius:14px;background:rgba(120,140,190,.07);border:1px solid var(--line)}.fact small{display:block;color:var(--muted);font-size:.72rem}.fact strong{font-size:.9rem}
+    .skill-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:999px;font-size:.78rem;cursor:pointer}.filter.active,.filter:hover{background:var(--panel2);color:var(--text);border-color:var(--accent)}.skills-grid,.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.skill-card{border:1px solid var(--line);background:var(--panel);padding:21px;border-radius:18px}.skill-card h3{font-size:.95rem;margin:0 0 15px}.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.74rem;background:rgba(120,140,190,.05)}
+    .timeline{display:grid;gap:16px}.experience{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:26px;border:1px solid var(--line);background:var(--panel);border-radius:20px}.date{font-family:"DM Mono",monospace;font-size:.75rem;color:var(--accent2)}.exp-type{display:inline-block;margin-top:10px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.7rem}.experience h3{margin:0;font-size:1.2rem}.company{color:var(--muted);font-size:.88rem;margin:4px 0 14px}.experience ul{color:var(--muted);padding-left:19px;margin:0}.experience li{padding:3px 0}.techline{margin-top:14px}.doc-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .project-card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:23px;display:flex;flex-direction:column;min-height:270px;transition:transform .25s,border-color .25s}.project-card:before{content:"";position:absolute;width:180px;height:180px;right:-90px;top:-100px;border-radius:50%;background:var(--accent);filter:blur(70px);opacity:.12}.project-card:hover{transform:translateY(-6px);border-color:var(--accent)}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.project-label{font-family:"DM Mono",monospace;font-size:.68rem;color:var(--accent2);text-transform:uppercase}.project-icon{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--accent);font-size:1.1rem}.project-card h3{font-size:1.12rem;margin:18px 0 8px}.project-card p{color:var(--muted);font-size:.84rem;margin:0 0 17px}.project-card .pills{margin-top:auto}.project-link{margin-top:17px;display:flex;gap:12px;align-items:center;font-size:.8rem;font-weight:800;color:var(--accent3)}.text-btn{border:0;background:none;color:var(--accent3);font:inherit;font-weight:800;cursor:pointer;padding:0}
+    .education-grid,.achievement-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.edu-card,.achievement{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:23px}.edu-card h3,.achievement h3{margin:0 0 7px;font-size:1rem}.edu-card p,.achievement p{margin:0;color:var(--muted);font-size:.84rem}.edu-card .date{display:block;margin-top:13px}.achievement-grid{grid-template-columns:repeat(3,1fr)}
+    .recruiter{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;padding:32px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(115deg,rgba(155,140,255,.14),rgba(83,215,208,.08))}.recruiter h2{margin:0 0 8px;font-size:1.8rem;letter-spacing:-.05em}.recruiter p{margin:0;color:var(--muted);max-width:700px}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.contact-card{padding:22px;border:1px solid var(--line);background:var(--panel);border-radius:18px}.contact-card small{display:block;color:var(--muted);margin-bottom:7px}.contact-card a{font-weight:800;overflow-wrap:anywhere}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.backtop{position:fixed;right:22px;bottom:22px;z-index:30;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}.backtop.show{opacity:1;pointer-events:auto}
+    dialog{width:min(680px,calc(100% - 28px));max-height:82vh;overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--text);padding:28px;box-shadow:var(--shadow)}dialog::backdrop{background:rgba(2,6,15,.72);backdrop-filter:blur(5px)}dialog h3{font-size:1.5rem;margin:0 0 10px}dialog p,dialog li{color:var(--muted)}dialog h4{margin:22px 0 8px}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.flow span{padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:.76rem}.dialog-close{display:flex;justify-content:flex-end;margin-top:22px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.visible{opacity:1;transform:none}.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:10px;z-index:200;background:var(--panel2);padding:10px}
+    @media(max-width:900px){.navlinks{gap:12px}.navlinks a{font-size:.74rem}.hero-grid{gap:30px}.skills-grid,.project-grid{grid-template-columns:repeat(2,1fr)}.achievement-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:720px){.wrap{width:min(100% - 30px,560px)}.section{padding:76px 0}.nav{height:66px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:66px;left:15px;right:15px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:8px 6px;font-size:.9rem}.navactions .quick{display:none}.hero{min-height:auto;padding:116px 0 65px}.hero-grid{grid-template-columns:1fr}.profile-card{max-width:340px;margin:15px auto 0;transform:none}.chip-one{left:-14px}.chip-two{right:-12px}.metrics{grid-template-columns:repeat(2,1fr);margin-top:42px}.about-grid{grid-template-columns:1fr}.experience{grid-template-columns:1fr;gap:10px}.skills-grid,.project-grid{grid-template-columns:1fr}.education-grid,.achievement-grid,.contact-grid{grid-template-columns:1fr}.recruiter{grid-template-columns:1fr}.recruiter .btn{justify-self:start}.facts{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Polugari Manohar","jobTitle":"AI/ML Engineer","telephone":"+919912607655","email":"polugarimanohar8@gmail.com","sameAs":["https://www.linkedin.com/in/polugari-manohar-2995a328b","https://github.com/polugarimanohar-ai"],"alumniOf":"Madanapalle Institute of Technology & Science"}
+  </script>
 </head>
-
 <body>
-
-<a class="skip" href="#about">Skip to content</a>
-<div id="bar"></div>
-
-<!-- NAVIGATION -->
-<nav aria-label="Main">
-<div class="wrap">
-
-<a href="#home" class="logo grad" style="font-weight:700">Manohar</a>
-
-<div class="links" id="lk">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#experience">Experience</a>
-<a href="#projects">Projects</a>
-<a href="#github">GitHub</a>
-<a href="#education">Education</a>
-<a href="#achievements">Achievements</a>
-<a href="#linkedin">LinkedIn</a>
-<a href="#contact">Contact</a>
-</div>
-
-<div class="row" style="margin:0">
-<a class="btn" id="nin" target="_blank" rel="noopener" aria-label="LinkedIn profile">in</a>
-<button class="btn" id="rq">Quick View</button>
-<button class="btn" id="th" aria-label="Toggle light or dark mode">☀</button>
-<button class="btn" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
-</div>
-
-</div>
-</nav>
-
-<main>
-
-<!-- HOME -->
-<header id="home">
-<div class="wrap hg">
-<div>
-
-<div class="eyebrow">Andhra Pradesh, India</div>
-
-<h1>Polugari <span class="grad">Manohar</span></h1>
-
-<div>
-<span class="tag">AI/ML Engineer</span>
-<span class="tag">Generative AI Developer</span>
-<span class="tag">Agentic AI</span>
-<span class="tag">RAG & LLM Applications</span>
-<span class="tag">Python Developer</span>
-</div>
-
-<p class="sub" style="font-size:1.1rem;margin-top:14px">
-MCA graduate who builds practical AI applications in Python:
-LLM-powered assistants, RAG pipelines, document intelligence and
-automation workflows. 13+ months of AI/ML internship experience across two companies, with hands-on projects in LangGraph, FastAPI and OCR.
-</p>
-
-<div class="row">
-<button class="btn p" id="dr">⬇ Download Resume</button>
-<a class="btn" id="hli" target="_blank" rel="noopener">LinkedIn ↗</a>
-<a class="btn" id="hgh" target="_blank" rel="noopener">GitHub ↗</a>
-<a class="btn" href="#contact">Contact Me</a>
-</div>
-
-<div class="stats" id="stats"></div>
-</div>
-
-<div>
-<div class="ph" id="photo">Profile photo</div>
-</div>
-
-</div>
-</header>
-
-<!-- ABOUT -->
-<section id="about">
-<div class="wrap rv">
-
-<h2>About <span class="grad">Me</span></h2>
-
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start">
-
-<div class="card" style="grid-column:span 2;min-width:min(100%,300px)">
-
-<p style="margin-top:0">
-I’m an MCA graduate from Madanapalle Institute of Technology & Science
-(JNTUA), with a B.Sc in Computer Science from Lepakshi Degree College.
-That grounding in programming and databases led me into applied AI,
-where I enjoy turning language models and documents into tools people
-can actually use.
-</p>
-
-<p>
-I have 13+ months of internship experience: I worked as an AI/ML intern at Aventior Digital in Pune and as a
-Chatbot Developer intern at ASVIX Innovations LLP, where I contributed
-to a RAG-based chatbot for IGNOU’s MCJ programme.
-</p>
-
-<p>
-Outside work I build projects with LLMs, RAG, LangGraph agents, OCR
-and FastAPI, including an AI resume analyzer and a voice-based
-restaurant ordering agent. I’m looking for roles in AI/ML engineering,
-generative AI, agentic AI, LLM/RAG development and Python development.
-</p>
-
-</div>
-
-<div class="card">
-<h3>At a glance</h3>
-
-<ul class="facts">
-<li><b>Experience:</b> 13+ months of AI/ML internships</li>
-<li><b>Education:</b> MCA, CGPA 8.69</li>
-<li><b>Focus:</b> LLMs, RAG, AI agents, OCR</li>
-<li><b>Languages:</b> Python, SQL, Java, JavaScript</li>
-<li><b>Backend:</b> FastAPI, Flask, REST APIs</li>
-<li><b>Location:</b> Andhra Pradesh, India</li>
-</ul>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="alt">
-<div class="wrap rv">
-
-<h2>Technical <span class="grad">Skills</span></h2>
-
-<p class="sub">Grouped by area. Tap a category to filter.</p>
-
-<div class="tabs" id="stabs"></div>
-<div class="grid" id="sgrid"></div>
-
-</div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-<div class="wrap rv">
-
-<h2>Professional <span class="grad">Experience</span></h2>
-
-<p class="sub">13+ months across two internships, with supporting employer documents.</p>
-
-<div class="tl">
-
-<div class="it">
-
-<span class="badge">Internship</span>
-
-<h3>AI/ML Intern</h3>
-
-<div class="org">
-Aventior Digital Private Limited · Baner, Pune, India
-</div>
-
-<div class="dt">22 September 2025 – 24 June 2026</div>
-
-<ul>
-<li>AI/ML application development in Python</li>
-<li>Computer vision (YOLO, OpenCV) and OCR/document AI work</li>
-<li>LLM-powered agent and RAG pipeline work</li>
-<li>Python FastAPI services and machine learning workflows</li>
-</ul>
-
-<div>
-Technologies:
-<span class="tag">Python</span>
-<span class="tag">FastAPI</span>
-<span class="tag">YOLO</span>
-<span class="tag">OpenCV</span>
-<span class="tag">OCR</span>
-<span class="tag">LLMs</span>
-<span class="tag">RAG</span>
-</div>
-
-</div>
-
-<div class="it">
-
-<span class="badge">Internship</span>
-
-<h3>Chatbot Developer Intern</h3>
-
-<div class="org">ASVIX Innovations LLP · Remote</div>
-
-<div class="dt">May 2025 – September 2025</div>
-
-<ul>
-<li>Contributed to the DigiLab chatbot (MIL Bot), a curriculum-grounded RAG-based conversational AI system for IGNOU’s MCJ programme</li>
-<li>Assisted in integrating retrieval pipelines using vector search (Pinecone) and hybrid BM25 scoring</li>
-<li>Participated in debugging and quality testing of the response pipeline</li>
-<li>Collaborated on FastAPI backend development and supported cloud deployment workflows</li>
-</ul>
-
-<div>
-Technologies:
-<span class="tag">RAG</span>
-<span class="tag">Pinecone</span>
-<span class="tag">BM25</span>
-<span class="tag">FastAPI</span>
-<span class="tag">NLP</span>
-</div>
-
-</div>
-
-</div>
-
-<h3>Supporting documents</h3>
-
-<div class="row" id="docs" style="margin-top:12px"></div>
-
-</div>
-</section>
-
-<!-- FEATURED PROJECTS -->
-<section id="projects" class="alt">
-<div class="wrap rv">
-
-<h2>Featured <span class="grad">Projects</span></h2>
-
-<p class="sub">Tap a project for the case study.</p>
-
-<div class="grid" id="pgrid"></div>
-
-</div>
-</section>
-
-<!-- GITHUB REPOSITORIES - ADDED -->
-<section id="github">
-<div class="wrap rv">
-
-<h2>GitHub <span class="grad">Repositories</span></h2>
-
-<p class="sub">
-Explore my public repositories, projects and development work.
-</p>
-
-<div class="grid">
-
-<!-- NEXADESK AI -->
-<div class="card">
-
-<span class="badge">Python · Agentic AI</span>
-
-<h3>NexaDesk-AI</h3>
-
-<p>
-Agentic AI-powered IT Helpdesk Automation Platform built with
-Python, LangGraph, Groq LLM, RAG, FastAPI, ChromaDB,
-PostgreSQL and Streamlit.
-</p>
-
-<a class="btn p"
-href="https://github.com/polugarimanohar-ai/NexaDesk-AI"
-target="_blank" rel="noopener">
-View Repository ↗
-</a>
-
-</div>
-
-<!-- RESUME ANALYZER -->
-<div class="card">
-
-<span class="badge">Python · Generative AI</span>
-
-<h3>Resume-Analyzer</h3>
-
-<p>
-AI-powered resume analyzer built with Streamlit, n8n, Groq
-and ReportLab to analyze resumes against job descriptions.
-</p>
-
-<a class="btn p"
-href="https://github.com/polugarimanohar-ai/Resume-Analyzer"
-target="_blank" rel="noopener">
-View Repository ↗
-</a>
-
-</div>
-
-<!-- PORTFOLIO -->
-<div class="card">
-
-<span class="badge">HTML · Portfolio</span>
-
-<h3>Personal Portfolio</h3>
-
-<p>
-Personal portfolio showcasing my AI/ML, Generative AI,
-Agentic AI and Python development skills and projects.
-</p>
-
-<a class="btn p"
-href="https://github.com/polugarimanohar-ai/polugarimanohar-ai.github.io"
-target="_blank" rel="noopener">
-View Repository ↗
-</a>
-
-</div>
-
-</div>
-
-<div class="row">
-<a class="btn p"
-href="https://github.com/polugarimanohar-ai"
-target="_blank" rel="noopener">
-View All GitHub Repositories ↗
-</a>
-</div>
-
-</div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-<div class="wrap rv">
-
-<h2>Education</h2>
-
-<div class="tl">
-
-<div class="it">
-
-<h3>Master of Computer Applications (MCA)</h3>
-
-<div class="org">
-Madanapalle Institute of Technology & Science · JNTUA
-</div>
-
-<div class="dt">2023 – 2025 · CGPA 8.69</div>
-
-</div>
-
-<div class="it">
-
-<h3>B.Sc. Computer Science</h3>
-
-<div class="org">
-Lepakshi Degree College · Yogi Vemana University
-</div>
-
-<div class="dt">2020 – 2023 · CGPA 7.35</div>
-
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements" class="alt">
-<div class="wrap rv">
-
-<h2><span class="grad">Achievements</span></h2>
-
-<p class="sub">Only items supported by documents.</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Two internships completed</h3>
-<p>
-Employer-issued letters from Aventior Digital and ASVIX
-Innovations LLP (see Experience).
-</p>
-</div>
-
-<div class="card">
-<h3>MCA with CGPA 8.69</h3>
-<p>
-Madanapalle Institute of Technology & Science,
-JNTUA, 2023–2025.
-</p>
-</div>
-
-<div class="card">
-<h3>APSCHE Quiz Championship 2023</h3>
-<p>
-Participated in the regional-level quarter-finals,
-conducted by Yogi Vemana University, Kadapa
-(3–4 March 2023).
-</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- LINKEDIN -->
-<section id="linkedin">
-<div class="wrap rv">
-
-<h2>My LinkedIn <span class="grad">Activity</span></h2>
-
-<p class="sub">
-Tap a post to open it on LinkedIn in a new tab.
-</p>
-
-<div class="grid" id="lgrid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
-
-<div class="row">
-<a class="btn p" id="lip" target="_blank" rel="noopener">
-View my LinkedIn profile ↗
-</a>
-</div>
-
-</div>
-</section>
-
-<!-- RECRUITER QUICK VIEW -->
-<section id="recruiter" class="alt">
-<div class="wrap rv">
-
-<h2>Recruiter <span class="grad">Quick View</span></h2>
-
-<div class="card" id="qv"></div>
-
-</div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-<div class="wrap rv">
-
-<h2>Get in <span class="grad">Touch</span></h2>
-
-<p class="sub">
-The quickest way to reach me is email or LinkedIn.
-</p>
-
-<div class="grid" id="cgrid"></div>
-
-<div class="row">
-<a class="btn p" id="cme">✉ Contact Me</a>
-</div>
-
-</div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-<div class="wrap">
-© <span id="yr"></span> Polugari Manohar · AI/ML & Generative AI Developer
-</div>
-</footer>
-
-<!-- DETAILS DIALOG -->
-<dialog id="dlg" aria-label="Details">
-<div id="dc"></div>
-<div class="row">
-<button class="btn" id="cls">Close</button>
-</div>
-</dialog>
-
-
-<script>
-/* ===== CONFIG: edit this block to update the site ===== */
-const CONFIG={
-email:"polugarimanohar8@gmail.com",
-linkedin:"https://www.linkedin.com/in/polugari-manohar-2995a328b",
-github:"https://github.com/polugarimanohar-ai",
-photo:"profile.jpg",
-resumeUpdated:"December 2026",
-resumes:[{label:"AI/ML Engineer",note:"Computer vision, OCR, LLMs and RAG",url:"resume.pdf"},{label:"Generative AI Engineer",note:"LLMs, RAG and AI agents",url:"resume-genai.pdf"},{label:"Python Developer",note:"FastAPI, REST APIs and automation",url:"resume-python.pdf"}],
-linkedinPosts:["https://lnkd.in/p/d2ieVq3z", "https://lnkd.in/p/dh_5fn2Z", "https://lnkd.in/p/dKQde2dK", "https://lnkd.in/p/dhrFYMKD", "https://lnkd.in/p/dFjSayNj", "https://lnkd.in/p/dcmVxdfs", "https://lnkd.in/p/d_qnYyT2", "https://lnkd.in/p/dTHK2UVx", "https://lnkd.in/p/dAnigFS2", "https://lnkd.in/p/dEG28sMX", "https://lnkd.in/p/dmtJyR8C", "https://lnkd.in/p/d6Eqh-ZD", "https://lnkd.in/p/dkeqUfQK", "https://lnkd.in/p/dte8S5qR"],
-docs:[{"title": "Aventior internship letter", "org": "Aventior Digital \u00b7 1 Jul 2026", "pages": ["aventior-internship-letter-1.jpg"], "file": "aventior-internship-letter.pdf"}, {"title": "Asvix experience certificate", "org": "ASVIX Innovations LLP \u00b7 15 Jun 2026", "pages": ["asvix-experience-certificate-1.jpg", "asvix-experience-certificate-2.jpg"], "file": "asvix-experience-certificate.pdf"}, {"title": "Asvix completion certificate", "org": "ASVIX Innovations LLP \u00b7 15 Jun 2026", "pages": ["asvix-completion-certificate-1.jpg"], "file": "asvix-completion-certificate.pdf"}],
-projects:[{"id": "resume", "title": "AI Resume Analyzer", "tier": "Featured", "stack": ["Python", "Streamlit", "n8n", "Groq LLM", "ReportLab"], "summary": "Compares a resume PDF with a job description and returns skill gaps, suggestions, a tailored resume and a PDF report.", "problem": "Job seekers find it hard to see how well a resume fits a job description and which skills are missing.", "solution": "A Streamlit app sends the resume PDF and job description to an n8n workflow. The workflow extracts the text and uses a Groq-hosted LLM to return an estimated match score, matching and missing skills, suggestions and a tailored resume. Prompts forbid inventing facts that are not in the resume.", "flow": ["Streamlit UI", "n8n webhook", "PDF text extraction", "Groq LLM analysis", "Tailored resume", "Dashboard + PDF report"], "feat": ["Resume PDF text extraction", "Job description matching with an AI-estimated score (not an ATS score)", "Matching and missing skills, ATS keywords", "Experience, education and project analysis with suggestions", "Tailored plain-text resume and downloadable PDF report"], "contribution": "Built the Streamlit interface, the n8n workflow, and the prompts and validation that keep results grounded in the uploaded resume.", "limits": ["Runs locally with n8n; there is no public demo yet", "Scanned or image-only PDFs have no extractable text", "Scores can vary slightly between runs"], "repo": "", "demo": ""}, {"id": "voice", "title": "Voice-Based Restaurant Ordering AI Agent", "tier": "Featured", "stack": ["Python", "LangGraph", "Speech-to-text", "Twilio", "SQLite"], "summary": "A voice agent that takes restaurant orders over calls and processes them automatically.", "flow": ["Caller", "Twilio", "Speech-to-text", "LangGraph agent", "SQLite", "Billing + email"], "feat": ["Voice ordering through Twilio", "Speech-to-text processing", "Automated order processing", "Billing and email integration"], "repo": "", "demo": ""}, {"id": "ka", "title": "Agentic Enterprise Knowledge Assistant", "tier": "Featured", "stack": ["LangGraph", "ChromaDB", "FastAPI", "Python", "RAG"], "summary": "A multi-agent RAG assistant that answers questions from enterprise documents with grounded, source-based responses.", "flow": ["Question", "FastAPI endpoint", "Query understanding", "ChromaDB retrieval", "Answer generation", "Grounded answer"], "feat": ["Agents for query understanding, retrieval and answer generation", "Document embeddings stored in ChromaDB", "Exposed through FastAPI endpoints"], "repo": "", "demo": ""}, {"id": "ocr", "title": "Intelligent Document Processing and OCR", "tier": "Featured", "stack": ["Python", "PaddleOCR", "DeepSeek OCR", "TrOCR"], "summary": "Extracts text from documents with several OCR engines and automates downstream information processing.", "flow": ["Document", "PaddleOCR / DeepSeek OCR / TrOCR", "Text extraction", "Information processing"], "feat": ["Document text extraction", "Automated information processing"], "repo": "", "demo": ""}, {"id": "chat", "title": "AI Chatbot Application", "tier": "Project", "stack": ["Python", "LangChain", "LLM integration", "APIs"], "summary": "A conversational AI application using LangChain, LLM integration and API integration.", "repo": "", "demo": ""}, {"id": "cv", "title": "Object Detection and Worker Counting", "tier": "Project", "stack": ["YOLO", "OpenCV", "Python"], "summary": "Object detection and worker counting for camera and video footage using YOLO models and OpenCV frame processing.", "repo": "", "demo": ""}, {"id": "dec", "title": "Optimal Ambulance Positioning", "tier": "Project", "stack": ["Python", "Deep Embedded Clustering", "K-Means", "GMM", "Agglomerative"], "summary": "Identified suitable ambulance positions from location data, comparing DEC with K-Means, GMM and Agglomerative Clustering on 50,000+ records.", "repo": "", "demo": ""}, {"id": "car", "title": "Used Car Price Prediction", "tier": "Project", "stack": ["Python", "Pandas", "NumPy", "Scikit-learn"], "summary": "A Linear Regression model that predicts used car prices, covering data cleaning, feature engineering, training and evaluation.", "repo": "", "demo": ""}]};
-const SK={"Programming":["Python","SQL","Java","JavaScript","PHP","C","HTML","CSS"],"AI & Machine Learning":["Machine Learning","Deep Learning","NLP","Computer Vision","OCR","Hugging Face","Scikit-learn","Pandas","NumPy"],"Generative AI":["LLMs","Prompt Engineering","RAG","LangChain","LangGraph","LlamaIndex","OpenAI API","AI Agents"],"Vector Databases":["FAISS","ChromaDB","Pinecone","Qdrant"],"Backend & Development":["FastAPI","Flask","REST APIs","Docker"],"Databases":["MySQL","PostgreSQL","SQLite"],"Automation & Tools":["n8n","Git","GitHub"],"Computer Vision & OCR":["OpenCV","YOLO","PaddleOCR","TrOCR","DeepSeek OCR"],"Cloud":["AWS (fundamentals)","Azure (fundamentals)"]};
-/* ===== end CONFIG ===== */
-const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const P=CONFIG,dlg=$("#dlg"),ext=(el,u)=>{el.href=u;el.target="_blank";el.rel="noopener"};
-$("#yr").textContent=new Date().getFullYear();
-["#nin","#hli","#lip"].forEach(s=>ext($(s),P.linkedin));ext($("#hgh"),P.github);
-/* theme + menu + dialog */
-try{const t=localStorage.getItem("th");if(t){document.documentElement.dataset.theme=t;$("#th").textContent=t==="dark"?"☀":"☾"}}catch(e){}
-$("#th").onclick=()=>{const d=document.documentElement,now=d.dataset.theme||"dark",n=now==="dark"?"light":"dark";d.dataset.theme=n;$("#th").textContent=n==="dark"?"☀":"☾";try{localStorage.setItem("th",n)}catch(e){}};
-$("#menu").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#menu").setAttribute("aria-expanded",o)};$("#lk").onclick=()=>$("#lk").classList.remove("open");
-$("#cls").onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-const show=h=>{$("#dc").innerHTML=h;dlg.showModal()};
-/* photo */
-const im=new Image();im.alt="Polugari Manohar";im.onload=()=>{$("#photo").textContent="";$("#photo").append(im)};im.src=P.photo;
-/* stats */
-$("#stats").innerHTML=[["13+","Months interning"],[2,"Internships"],[P.projects.length,"Projects"],["8.69","MCA CGPA"]].map(x=>'<div class="stat"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>").join("");
-/* skills */
-let cur="All";const tabs=$("#stabs"),sg=$("#sgrid");
-function drawSk(){tabs.innerHTML="";["All",...Object.keys(SK)].forEach(k=>{const b=E("button",esc(k),"btn"+(k===cur?" on":""));b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{cur=k;drawSk()};tabs.append(b)});
-sg.innerHTML="";Object.entries(SK).filter(([k])=>cur==="All"||k===cur).forEach(([k,v])=>sg.append(E("div","<h3>"+esc(k)+"</h3>"+v.map(s=>'<span class="tag">'+esc(s)+"</span>").join(""),"card")))}drawSk();
-/* projects */
-const pg=$("#pgrid"),tg=s=>s.map(x=>'<span class="tag">'+esc(x)+"</span>").join(""),li=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
-P.projects.forEach(p=>{const c=E("button",'<span class="badge">'+esc(p.tier)+"</span><h3>"+esc(p.title)+"</h3><p class='dt' style='margin:0 0 8px'>"+esc(p.summary)+"</p><div>"+tg(p.stack)+'</div><p class="dt" style="margin:10px 0 0">View case study →</p>',"card");c.style.cssText="text-align:left;cursor:pointer;font:inherit;color:inherit";c.onclick=()=>openP(p);pg.append(c)});
-function openP(p){let h="<h3>"+esc(p.title)+"</h3><p>"+esc(p.summary)+"</p>";
-if(p.problem)h+="<h4>Problem</h4><p>"+esc(p.problem)+"</p>";if(p.solution)h+="<h4>Solution</h4><p>"+esc(p.solution)+"</p>";
-if(p.flow)h+="<h4>Architecture and workflow</h4><div class='flow'>"+p.flow.map(esc).map(f=>"<span>"+f+"</span>").join("<i>→</i>")+"</div>";
-h+="<h4>Technologies</h4>"+tg(p.stack);if(p.feat)h+="<h4>Features</h4>"+li(p.feat);
-if(p.contribution)h+="<h4>My contribution</h4><p>"+esc(p.contribution)+"</p>";if(p.limits)h+="<h4>Limitations and next steps</h4>"+li(p.limits);
-if(p.repo||p.demo)h+="<div class='row'>"+(p.repo?'<a class="btn" href="'+esc(p.repo)+'" target="_blank" rel="noopener">GitHub ↗</a>':"")+(p.demo?'<a class="btn" href="'+esc(p.demo)+'" target="_blank" rel="noopener">Live demo ↗</a>':"")+"</div>";show(h)}
-/* documents */
-function openD(d){show("<h3>"+esc(d.title)+"</h3><p class='dt'>"+esc(d.org)+"</p>"+d.pages.map(u=>"<img alt='"+esc(d.title)+"' src='"+esc(u)+"' style='width:100%;border-radius:10px;margin-bottom:10px'>").join("")+(d.file?"<a class='btn' href='"+esc(d.file)+"' target='_blank' rel='noopener'>Open PDF ↗</a>":""))}
-P.docs.forEach(d=>{const b=E("button","📄 "+esc(d.title),"btn");b.onclick=()=>openD(d);$("#docs").append(b)});
-/* linkedin posts */
-P.linkedinPosts.forEach((u,i)=>{const a=E("a",'<span class="tag" style="background:#0a66c2;color:#fff;border:0">in</span><b> LinkedIn post '+String(i+1).padStart(2,"0")+'</b><div class="dt">Open on LinkedIn ↗</div>',"card");ext(a,u);a.setAttribute("aria-label","Open LinkedIn post "+(i+1)+" in a new tab");$("#lgrid").append(a)});
-/* resumes */
-function resumeList(){const w=E("div","<h3>Download resume</h3><p class='dt'>Updated "+esc(P.resumeUpdated)+". Choose the version closest to the role.</p>");
-P.resumes.forEach(r=>{const row=E("div","<div><b>"+esc(r.label)+"</b><div class='dt'>"+esc(r.note)+"</div></div>","dl"),b=E("a","","btn");
-const v=E("a","View","btn"),off=()=>{b.textContent="Not available";b.setAttribute("aria-disabled","true")},on=()=>{b.textContent="⬇ Download";b.className="btn p";b.href=r.url;b.setAttribute("download","");ext(v,r.url);row.insertBefore(v,b)};
-if(!r.url)off();else if(/^https?:/.test(location.protocol))fetch(r.url,{method:"HEAD"}).then(x=>x.ok?on():off()).catch(off);else on();row.append(b);w.append(row)});return w}
-$("#dr").onclick=()=>{show("");$("#dc").append(resumeList())};
-/* recruiter quick view */
-const qvHTML=()=>"<h3 style='margin-top:0'>Polugari Manohar</h3><p><b>AI/ML Engineer · Generative AI Developer · Agentic AI · RAG & LLM Applications · Python Developer</b></p><h4>Highest qualification</h4><p>MCA, Madanapalle Institute of Technology & Science (JNTUA), 2025, CGPA 8.69</p><h4>Relevant experience</h4><p>AI/ML Intern, Aventior Digital, Pune (Sep 2025 – Jun 2026)<br>Chatbot Developer Intern, ASVIX Innovations LLP, Remote (May – Sep 2025)</p><h4>Main skills</h4><p>Python, LLMs, RAG, LangGraph, LangChain, FastAPI, OCR and computer vision, vector databases, n8n</p><h4>Key projects</h4>"+li(P.projects.filter(p=>p.tier==="Featured").map(p=>p.title))+"<h4>Links</h4><p><a href='"+P.linkedin+"' target='_blank' rel='noopener'>LinkedIn</a> · <a href='"+P.github+"' target='_blank' rel='noopener'>GitHub</a> · <a href='mailto:"+P.email+"'>"+esc(P.email)+"</a></p>";
-$("#qv").innerHTML=qvHTML();$("#qv").append(resumeList());
-$("#rq").onclick=()=>{show(qvHTML());$("#dc").append(resumeList())};
-/* contact */
-const cm="mailto:"+P.email+"?subject="+encodeURIComponent("Opportunity for Polugari Manohar");
-[["Email",P.email,cm],["LinkedIn","Polugari Manohar",P.linkedin],["GitHub","polugarimanohar-ai",P.github]].forEach(([t,v,u])=>{const a=E("a","<h3>"+t+"</h3><div class='dt'>"+esc(v)+"</div>","card");a.href=u;if(u[0]=="h")ext(a,u);$("#cgrid").append(a)});
-$("#cme").href=cm;
-/* reveal, progress, active nav, hover glow */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08});document.querySelectorAll(".rv").forEach(x=>io.observe(x));
-addEventListener("scroll",()=>{const h=document.documentElement;$("#bar").style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
-const nl=[...document.querySelectorAll("#lk a")],so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)nl.forEach(l=>l.classList.toggle("act",l.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("section[id],header[id]").forEach(x=>so.observe(x));
-document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}});
-
-</script>
-<script>
-/* Progressive enhancements. If anything here fails, the site still works. */
-(() => {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(pointer: fine)").matches;
-  const EMAIL = "polugarimanohar8@gmail.com";
-  const $ = (s) => document.querySelector(s);
-  const make = (tag, props) => Object.assign(document.createElement(tag), props);
-
-  // Rotating role line under the name
-  const h1 = $("#home h1");
-  if (h1) {
-    const el = make("div", { id: "role" });
-    h1.after(el);
-    const roles = ["I build RAG pipelines", "I build AI agents", "I build LLM apps", "I automate workflows"];
-    let r = 0, n = 0, step = 1;
-    (function type() {
-      if (calm) { el.textContent = roles[0]; return; }
-      el.textContent = roles[r].slice(0, n);
-      let wait = step > 0 ? 70 : 35;
-      if (n === roles[r].length && step > 0) { step = -1; wait = 1500; }
-      else if (n === 0 && step < 0) { step = 1; r = (r + 1) % roles.length; }
-      n += step;
-      setTimeout(type, wait);
-    })();
-  }
-
-  // Spotlight + 3D tilt on cards (mouse only)
-  if (fine && !calm) {
-    let last;
-    document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest ? e.target.closest(".card") : null;
-      if (last && last !== card) last.style.transform = "";
-      last = card;
-      if (!card) return;
-      const b = card.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-      card.style.setProperty("--mx", x + "px");
-      card.style.setProperty("--my", y + "px");
-      if (b.width < 500) card.style.transform = `perspective(900px) rotateX(${(0.5 - y / b.height) * 6}deg) rotateY(${(x / b.width - 0.5) * 6}deg) translateY(-4px)`;
-    }, { passive: true });
-  }
-
-  // Staggered card entrance and counting stats
-  if ("IntersectionObserver" in window && !calm && Element.prototype.animate) {
-    const enter = new IntersectionObserver((list) => list.filter((x) => x.isIntersecting).forEach((x, i) => {
-      x.target.animate([{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
-        { duration: 600, delay: i * 90, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
-      enter.unobserve(x.target);
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <div class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">MANOHAR<span>.</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+      <div class="navactions">
+        <button class="btn small quick" id="quickView" type="button">Recruiter view ↗</button>
+        <button class="iconbtn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">☼</button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+    <header class="hero wrap" id="home">
+      <div>
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="availability"><span class="dot"></span> AI / ML · Generative AI · Python</div>
+            <h1>Polugari<br><span class="gradient">Manohar.</span></h1>
+            <div class="hero-role">AI/ML Engineer <span class="gradient">|</span> Generative AI Developer</div>
+            <p class="hero-copy">I build practical AI applications with Python — from LLM-powered assistants and agentic workflows to RAG systems, document intelligence and computer vision. I bring 13+ months of internship experience across AI/ML and chatbot development.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="resume.pdf" download>↓ Download Resume</a>
+              <a class="btn" href="https://www.linkedin.com/in/polugari-manohar-2995a328b" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn" href="https://github.com/polugarimanohar-ai" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn" href="#contact">Contact me</a>
+            </div>
+            <div class="hero-meta"><span>⌖ <b>Andhra Pradesh, India</b></span><span>✦ <b>Open to AI / IT opportunities</b></span></div>
+          </div>
+          <div class="profile-card reveal">
+            <div class="floating-chip chip-one">Python · AI</div>
+            <div class="profile-frame"><img src="profile.jpg" alt="Portrait of Polugari Manohar" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><div class="profile-fallback" hidden>PM</div></div>
+            <div class="profile-caption"><div><strong>Polugari Manohar</strong><small>Building useful AI systems</small></div><span class="mono">PORTFOLIO / 2026</span></div>
+            <div class="floating-chip chip-two">RAG · Agents · OCR</div>
+          </div>
+        </div>
+        <div class="metrics reveal">
+          <div class="metric"><strong>13<span class="gradient">+</span></strong><span>Months internship experience</span></div>
+          <div class="metric"><strong>02</strong><span>Internship experiences</span></div>
+          <div class="metric"><strong>8.69</strong><span>MCA CGPA</span></div>
+          <div class="metric"><strong>09</strong><span>Selected project profiles</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section alt" id="about"><div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">01 / About</div><h2>Curious by nature.<br><span class="gradient">Engineer by practice.</span></h2><p>A little about my background, what I build and the areas I enjoy working in.</p></div>
+      <div class="about-grid">
+        <article class="panel reveal">
+          <p>I’m an MCA graduate from Madanapalle Institute of Technology & Science (JNTUA), with a B.Sc. in Computer Science from Lepakshi Degree College. My foundation in programming and databases led me into applied AI, where I enjoy turning language models and documents into tools people can use.</p>
+          <p>I have 13+ months of internship experience: AI/ML engineering at Aventior Digital in Pune and chatbot development at ASVIX Innovations LLP. At ASVIX, I contributed to a RAG-based chatbot for IGNOU’s MCJ programme.</p>
+          <p>My current interests include Generative AI, Agentic AI, LLM/RAG development, OCR, computer vision and Python backend engineering.</p>
+        </article>
+        <aside class="panel reveal"><div class="eyebrow">Quick profile</div><div class="facts">
+          <div class="fact"><small>Education</small><strong>MCA · 8.69 CGPA</strong></div>
+          <div class="fact"><small>Primary language</small><strong>Python</strong></div>
+          <div class="fact"><small>AI focus</small><strong>LLMs · RAG · Agents</strong></div>
+          <div class="fact"><small>Backend</small><strong>FastAPI · Flask</strong></div>
+          <div class="fact"><small>Experience</small><strong>13+ internship months</strong></div>
+          <div class="fact"><small>Location</small><strong>Andhra Pradesh, India</strong></div>
+        </div></aside>
+      </div>
+    </div></section>
+
+    <section class="section" id="skills"><div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">02 / Technical toolkit</div><h2>Tools I use to <span class="gradient">build and ship.</span></h2><p>Grouped by engineering area. Select a category to focus the list.</p></div>
+      <div class="skill-filters reveal" id="skillFilters"></div><div class="skills-grid" id="skillsGrid"></div>
+    </div></section>
+
+    <section class="section alt" id="experience"><div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">03 / Experience</div><h2>Where I’ve <span class="gradient">contributed.</span></h2><p>Two internship experiences spanning AI/ML application development and RAG chatbot engineering.</p></div>
+      <div class="timeline">
+        <article class="experience reveal"><div><div class="date">22 SEP 2025 — 24 JUN 2026</div><span class="exp-type">Internship</span></div><div><h3>AI/ML Intern</h3><div class="company">Aventior Digital Private Limited · Baner, Pune, India</div><ul><li>Worked on AI/ML application development using Python.</li><li>Contributed to computer vision (YOLO, OpenCV) and OCR/document AI work.</li><li>Worked on LLM-powered agents and RAG pipeline tasks.</li><li>Worked with Python FastAPI services and machine learning workflows.</li></ul><div class="techline pills"><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">YOLO</span><span class="pill">OpenCV</span><span class="pill">OCR</span><span class="pill">LLMs</span><span class="pill">RAG</span></div></div></article>
+        <article class="experience reveal"><div><div class="date">MAY 2025 — SEP 2025</div><span class="exp-type">Internship</span></div><div><h3>Chatbot Developer Intern</h3><div class="company">ASVIX Innovations LLP · Remote</div><ul><li>Contributed to the DigiLab chatbot (MIL Bot), a curriculum-grounded RAG conversational AI system for IGNOU’s MCJ programme.</li><li>Assisted with retrieval pipelines using Pinecone vector search and hybrid BM25 scoring.</li><li>Participated in debugging and quality testing of the response pipeline.</li><li>Collaborated on FastAPI backend development and supported cloud deployment workflows.</li></ul><div class="techline pills"><span class="pill">RAG</span><span class="pill">Pinecone</span><span class="pill">BM25</span><span class="pill">FastAPI</span><span class="pill">NLP</span></div></div></article>
+      </div>
+      <div class="doc-links reveal">
+        <a class="btn small" href="aventior-internship-letter.pdf" target="_blank" rel="noopener">Aventior internship letter ↗</a>
+        <a class="btn small" href="asvix-experience-certificate.pdf" target="_blank" rel="noopener">ASVIX experience certificate ↗</a>
+        <a class="btn small" href="asvix-completion-certificate.pdf" target="_blank" rel="noopener">ASVIX completion certificate ↗</a>
+      </div>
+    </div></section>
+
+    <section class="section" id="projects"><div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">04 / Selected work</div><h2>Projects built around <span class="gradient">real problems.</span></h2><p>Explore the problem, workflow, technologies and implementation notes for selected projects.</p></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div></section>
+
+    <section class="section alt" id="education"><div class="wrap">
+      <div class="section-head reveal"><div class="eyebrow">05 / Education & recognition</div><h2>The foundation behind <span class="gradient">the work.</span></h2></div>
+      <div class="education-grid">
+        <article class="edu-card reveal"><div class="eyebrow">2023 — 2025</div><h3>Master of Computer Applications (MCA)</h3><p>Madanapalle Institute of Technology & Science · JNTUA</p><span class="date">CGPA 8.69</span></article>
+        <article class="edu-card reveal"><div class="eyebrow">2020 — 2023</div><h3>B.Sc. Computer Science</h3><p>Lepakshi Degree College · Yogi Vemana University</p><span class="date">CGPA 7.35</span></article>
+      </div>
+      <div class="achievement-grid" style="margin-top:15px">
+        <article class="achievement reveal"><div class="eyebrow">Achievement 01</div><h3>Two internships completed</h3><p>Employer-issued letters from Aventior Digital and ASVIX Innovations LLP.</p></article>
+        <article class="achievement reveal"><div class="eyebrow">Achievement 02</div><h3>MCA · 8.69 CGPA</h3><p>Madanapalle Institute of Technology & Science, JNTUA, 2023–2025.</p></article>
+        <article class="achievement reveal"><div class="eyebrow">Achievement 03</div><h3>APSCHE Quiz Championship 2023</h3><p>Regional-level quarter-finals, Yogi Vemana University, Kadapa, 3–4 March 2023.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="contact"><div class="wrap">
+      <div class="recruiter reveal"><div><div class="eyebrow">06 / Opportunities</div><h2>Let’s build something <span class="gradient">useful.</span></h2><p>I’m interested in AI/ML Engineer, Generative AI Developer, Agentic AI, LLM/RAG and Python backend opportunities. Feel free to reach out about roles, collaborations or projects.</p></div><a class="btn primary" href="mailto:polugarimanohar8@gmail.com?subject=Opportunity%20for%20Polugari%20Manohar">Start a conversation ↗</a></div>
+      <div class="contact-grid" style="margin-top:16px">
+        <div class="contact-card reveal"><small>Email</small><a href="mailto:polugarimanohar8@gmail.com">polugarimanohar8@gmail.com ↗</a></div>
+        <div class="contact-card reveal"><small>Mobile</small><a href="tel:+919912607655">+91 99126 07655 ↗</a></div>
+        <div class="contact-card reveal"><small>LinkedIn</small><a href="https://www.linkedin.com/in/polugari-manohar-2995a328b" target="_blank" rel="noopener">linkedin.com/in/polugari-manohar-2995a328b ↗</a></div>
+        <div class="contact-card reveal"><small>GitHub</small><a href="https://github.com/polugarimanohar-ai" target="_blank" rel="noopener">github.com/polugarimanohar-ai ↗</a></div>
+        <div class="contact-card reveal"><small>Portfolio</small><a href="https://polugarimanohar-ai.github.io/" target="_blank" rel="noopener">polugarimanohar-ai.github.io ↗</a></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Polugari Manohar · AI/ML & Generative AI</span><span>Designed and built with HTML, CSS & JavaScript.</span></div></footer>
+  <button class="backtop" id="backtop" type="button" aria-label="Back to top">↑</button>
+  <dialog id="projectDialog"><div id="dialogContent"></div><div class="dialog-close"><button class="btn" id="closeDialog" type="button">Close</button></div></dialog>
+
+  <script>
+    const SKILLS = {
+      "Programming": ["Python","SQL","Java","JavaScript","HTML","CSS"],
+      "Generative AI": ["LLMs","Prompt Engineering","RAG","LangChain","LangGraph","LlamaIndex","OpenAI API","AI Agents"],
+      "Machine Learning": ["Machine Learning","Deep Learning","NLP","Computer Vision","Scikit-learn","Pandas","NumPy"],
+      "Vector Databases": ["FAISS","ChromaDB","Pinecone","Qdrant"],
+      "Backend & APIs": ["FastAPI","Flask","REST APIs","Docker"],
+      "Computer Vision & OCR": ["OpenCV","YOLO","PaddleOCR","TrOCR","DeepSeek OCR"],
+      "Data & Storage": ["MySQL","PostgreSQL","SQLite"],
+      "Automation & Cloud": ["n8n","Git","GitHub","AWS fundamentals","Azure fundamentals"]
+    };
+    const PROJECTS = [
+      {name:"PolicyPilot",kind:"Agentic RAG",icon:"⌘",summary:"An agentic RAG assistant that answers policy questions with numbered citations and abstains when evidence is missing.",stack:["Python","LangGraph","FastAPI","BM25","RAG"],problem:"A confident answer unsupported by a policy is worse than no answer in HR, finance and compliance.",flow:["Question","Dense + BM25 retrieval","Rank fusion","Evidence grading","Query rewrite if needed","Cited answer or abstain"],features:["Hybrid retrieval with Reciprocal Rank Fusion","LangGraph flow that grades passages and rewrites weak queries","Citations with inspectable evidence","Offline mode with a mock LLM and TF-IDF","Offline TF-IDF baseline: hit@3 0.95, MRR 0.87"],repo:"https://github.com/polugarimanohar-ai/PolicyPilot"},
+      {name:"NexaDesk-AI",kind:"Agentic AI · IT Helpdesk",icon:"⌘",summary:"An agentic IT helpdesk automation platform built with Python, LangGraph, Groq LLM, RAG, FastAPI, ChromaDB, PostgreSQL and Streamlit.",stack:["Python","LangGraph","Groq LLM","RAG","FastAPI","ChromaDB","PostgreSQL","Streamlit"],flow:["User issue","Intent analysis","Knowledge retrieval","Agent decision","Ticket workflow","Resolution response"],features:["Agentic IT helpdesk workflow","LLM-powered issue understanding","RAG-based knowledge assistance","Web dashboard and API components"],repo:"https://github.com/polugarimanohar-ai/NexaDesk-AI"},
+      {name:"AI Resume Analyzer",kind:"Generative AI",icon:"▤",summary:"Compares a resume PDF with a job description and returns skill gaps, suggestions, a tailored resume and a PDF report.",stack:["Python","Streamlit","n8n","Groq LLM","ReportLab"],problem:"Job seekers need a clearer view of how their resume aligns with a target job and which skills may be missing.",solution:"A Streamlit app sends the resume PDF and job description to an n8n workflow. The workflow extracts text and uses a Groq-hosted LLM to return an estimated match score, matching and missing skills, suggestions and a tailored resume. Prompts are designed not to invent facts absent from the resume.",flow:["Streamlit UI","n8n webhook","PDF text extraction","Groq LLM analysis","Tailored resume","Dashboard + PDF report"],features:["Resume PDF text extraction","AI-estimated match score (not an official ATS score)","Matching and missing skills with keyword suggestions","Experience, education and project analysis","Tailored plain-text resume and downloadable PDF report"],contribution:"Built the Streamlit interface, n8n workflow, prompts and validation to keep generated results grounded in the uploaded resume.",limits:["Runs locally with n8n; no public demo is listed","Scanned or image-only PDFs need OCR before text extraction","Scores can vary between runs"],repo:"https://github.com/polugarimanohar-ai/Resume-Analyzer"},
+      {name:"Voice-Based Restaurant Ordering AI Agent",kind:"Voice AI Agent",icon:"◖",summary:"A voice agent concept that takes restaurant orders over calls and processes them through an automated workflow.",stack:["Python","LangGraph","Speech-to-text","Twilio","SQLite"],flow:["Caller","Twilio","Speech-to-text","LangGraph agent","SQLite","Billing + email"],features:["Voice ordering through Twilio","Speech-to-text processing","Automated order processing","Billing and email integration"]},
+      {name:"Agentic Enterprise Knowledge Assistant",kind:"Enterprise RAG",icon:"⌕",summary:"A multi-agent RAG assistant designed to answer questions from enterprise documents with grounded, source-based responses.",stack:["LangGraph","ChromaDB","FastAPI","Python","RAG"],flow:["Question","FastAPI endpoint","Query understanding","ChromaDB retrieval","Answer generation","Grounded answer"],features:["Agents for query understanding, retrieval and answer generation","Document embeddings stored in ChromaDB","FastAPI endpoints"]},
+      {name:"Intelligent Document Processing and OCR",kind:"Document AI",icon:"▧",summary:"Extracts text from documents with multiple OCR engines and supports downstream information processing.",stack:["Python","PaddleOCR","DeepSeek OCR","TrOCR"],flow:["Document","OCR engine","Text extraction","Information processing"],features:["Document text extraction","Automated information processing"]},
+      {name:"Object Detection and Worker Counting",kind:"Computer Vision",icon:"◎",summary:"Object detection and worker counting for camera and video footage using YOLO models and OpenCV frame processing.",stack:["Python","YOLO","OpenCV"],features:["Video and frame processing","Object detection","Worker counting"]},
+      {name:"Optimal Ambulance Positioning",kind:"Machine Learning",icon:"⌖",summary:"Identified suitable ambulance positions from location data, comparing clustering approaches on 50,000+ records.",stack:["Python","Deep Embedded Clustering","K-Means","GMM","Agglomerative"],features:["Location-data analysis","Comparison of DEC, K-Means, GMM and Agglomerative Clustering","50,000+ records referenced in project notes"]},
+      {name:"Used Car Price Prediction",kind:"Machine Learning",icon:"↗",summary:"A Linear Regression model for used-car price prediction, covering data cleaning, feature engineering, training and evaluation.",stack:["Python","Pandas","NumPy","Scikit-learn"],features:["Data cleaning","Feature engineering","Model training and evaluation"]}
+    ];
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    $("#year").textContent = new Date().getFullYear();
+
+    // Theme: follows system preference until the visitor chooses a theme.
+    const savedTheme = localStorage.getItem("manohar-theme");
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    $("#themeToggle").textContent = document.documentElement.dataset.theme === "light" ? "☾" : "☼";
+    $("#themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("manohar-theme", next);
+      $("#themeToggle").textContent = next === "light" ? "☾" : "☼";
+    });
+
+    // Mobile navigation
+    $("#menuToggle").addEventListener("click", () => {
+      const open = $("#navlinks").classList.toggle("open");
+      $("#menuToggle").setAttribute("aria-expanded", String(open));
+      $("#menuToggle").setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    });
+    $("#navlinks").querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      $("#navlinks").classList.remove("open");
+      $("#menuToggle").setAttribute("aria-expanded","false");
     }));
-    const watch = () => document.querySelectorAll(".card:not([data-in]), .it:not([data-in])").forEach((c) => { c.dataset.in = 1; enter.observe(c); });
-    watch();
-    const grid = $("#sgrid");
-    if (grid) new MutationObserver(watch).observe(grid, { childList: true });
 
-    document.querySelectorAll("#stats b").forEach((b) => {
-      const suffix = b.textContent.includes("+") ? "+" : "", end = parseFloat(b.textContent), digits = b.textContent.includes(".") ? 2 : 0, start = performance.now();
-      (function tick(now) {
-        const p = Math.min(Math.max((now - start) / 1200, 0), 1);
-        b.textContent = (end * p).toFixed(digits) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      })(start);
-    });
-  }
-
-  // "Hire me" button: quick answers for recruiters
-  const answers = {
-    "Why hire you?": "13+ months of AI/ML internship experience, hands-on RAG and agent work, and projects built with Python, LangGraph and FastAPI. MCA, CGPA 8.69.",
-    "RAG experience?": "At ASVIX I contributed to a RAG chatbot for IGNOU's MCJ programme, assisting with Pinecone vector search and hybrid BM25 retrieval.",
-    "Internships?": "AI/ML Intern at Aventior Digital, Pune (Sep 2025 to Jun 2026) and Chatbot Developer Intern at ASVIX Innovations LLP (May to Sep 2025).",
-    "Which roles?": "AI/ML engineering, generative AI, agentic AI, LLM/RAG development and Python development.",
-  };
-  const dialog = make("dialog", { id: "ask" });
-  if (!dialog.showModal) return;
-  dialog.setAttribute("aria-label", "Recruiter questions");
-  const chips = make("div", { className: "row" });
-  const out = make("p", { id: "ans", textContent: "Pick a question." });
-  out.setAttribute("aria-live", "polite");
-  Object.entries(answers).forEach(([q, a]) => chips.append(make("button", { className: "btn", textContent: q, onclick: () => { out.textContent = a; } })));
-  const actions = make("div", { className: "row" });
-  const copy = make("button", { className: "btn p", textContent: "Copy email", onclick: async () => {
-    try { await navigator.clipboard.writeText(EMAIL); copy.textContent = "Copied"; }
-    catch { copy.textContent = EMAIL; }
-  } });
-  actions.append(copy,
-    make("a", { className: "btn", textContent: "Email me", href: "mailto:" + EMAIL }),
-    make("button", { className: "btn", textContent: "Close", onclick: () => dialog.close() }));
-  dialog.append(make("h3", { textContent: "Recruiting? Ask me" }), chips, out, actions);
-  document.body.append(dialog, make("button", { id: "hire", className: "btn p", textContent: "Hire me", onclick: () => dialog.showModal() }));
-})();
-
-</script>
-<style id="nav-upgrade">
-#lk a{padding:6px 10px;border-radius:999px;transition:background .25s,color .25s}
-#lk a:hover,#lk a.act{background:linear-gradient(90deg,rgba(79,140,255,.25),rgba(155,107,255,.25));color:var(--tx)}
-@media(min-width:901px){#lk a[href="#github"],#lk a[href="#linkedin"],#lk a[href="#achievements"]{display:none}}
-#dots{position:fixed;right:16px;top:50%;translate:0 -50%;z-index:35;display:none;flex-direction:column;gap:12px}
-#dots a{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:12px}
-#dots span{opacity:0;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;transition:opacity .2s}
-#dots i{width:10px;height:10px;border-radius:999px;border:2px solid var(--a);transition:height .25s,background .25s}
-#dots a:hover span,#dots a:focus-visible span{opacity:1}
-#dots a.on i{height:26px;background:linear-gradient(var(--a),var(--b))}
-@media(min-width:1240px){#dots{display:flex}}
-#tabbar{display:none}
-#up{position:fixed;left:18px;bottom:18px;z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
-#up.show{opacity:1;pointer-events:auto}
-@media(max-width:700px){
-#tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;justify-content:space-around;background:var(--bg2);border:1px solid var(--bd);border-radius:18px;padding:6px}
-#tabbar a{flex:1;text-align:center;font-size:11px;padding:4px;border-radius:12px;color:var(--mu)}
-#tabbar b{display:block;font-size:18px}#tabbar a.on{color:var(--tx);background:rgba(79,140,255,.22)}
-body{padding-bottom:80px}#hire,#up{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-main h2{position:relative;padding-bottom:12px}
-main h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
-.card:hover,.it:hover{border-color:var(--a)}
-.it{transition:translate .25s,border-color .25s}.it:hover{translate:6px 0}
-.tag{transition:translate .2s,box-shadow .2s}.tag:hover{translate:0 -2px;box-shadow:0 4px 14px rgba(79,140,255,.35)}
-::selection{background:var(--b);color:#fff}
-</style>
-<script>
-(() => {
-  const items = [["home","Home","⌂"],["about","About"],["skills","Skills","✦"],["experience","Experience","▤"],["projects","Projects","◆"],["github","GitHub"],["education","Education"],["achievements","Achievements"],["linkedin","LinkedIn"],["contact","Contact","✉"]]
-    .filter(([id]) => document.getElementById(id));
-  const make = (tag, id, label) => { const el = document.createElement(tag); el.id = id; if (label) el.setAttribute("aria-label", label); document.body.append(el); return el; };
-  const dots = make("nav", "dots", "Sections"), bar = make("nav", "tabbar", "Quick sections");
-  // Their stylesheet styles every <nav> as the floating top bar, so reset that here
-  for (const n of [dots, bar]) Object.assign(n.style, { transform: "none", width: "auto" });
-  Object.assign(dots.style, { left: "auto", background: "none", border: "0", backdropFilter: "none" });
-  bar.style.top = "auto";
-  items.forEach(([id, name, icon]) => {
-    dots.insertAdjacentHTML("beforeend", `<a href="#${id}"><span>${name}</span><i></i></a>`);
-    if (icon) bar.insertAdjacentHTML("beforeend", `<a href="#${id}"><b aria-hidden="true">${icon}</b>${name}</a>`);
-  });
-  const up = make("button", "up", "Back to top");
-  up.className = "btn"; up.textContent = "↑"; up.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-  const update = () => {
-    let current = items[0][0];
-    items.forEach(([id]) => { if (document.getElementById(id).getBoundingClientRect().top < innerHeight * 0.4) current = id; });
-    document.querySelectorAll("#dots a, #tabbar a").forEach((a) => a.classList.toggle("on", a.hash === "#" + current));
-    up.classList.toggle("show", scrollY > 600);
-  };
-  addEventListener("scroll", update, { passive: true });
-  update();
-})();
-</script>
-<style id="resume-rows">
-.dl{display:flex;align-items:center;gap:12px}
-.dl>div:first-child{flex:1;min-width:0}
-.dl>.btn{min-width:128px;justify-content:center;text-align:center}
-@media(max-width:560px){.dl{flex-wrap:wrap}.dl>div:first-child{flex-basis:100%}.dl>.btn{flex:1}}
-</style>
-<style id="ai-nav">
-#aib{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0;white-space:nowrap}
-#ainav{width:min(560px,calc(100% - 24px))}
-#ainav input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx);font:inherit}
-#ainav .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.hit{outline:2px solid var(--c);outline-offset:4px;box-shadow:0 0 30px rgba(34,211,238,.35)}
-#home{position:relative;isolation:isolate}
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.45;pointer-events:none}
-</style>
-<script>
-(() => {
-  const topics = [
-    ["✦ Generative AI", /generative|llm|groq/i, "projects"],
-    ["🔎 RAG", /\brag\b|retriev|pinecone|bm25/i, "experience"],
-    ["🤖 AI Agents", /agent|langgraph/i, "projects"],
-    ["👁 Vision and OCR", /ocr|yolo|opencv|vision/i, "projects"],
-    ["⚡ Automation", /n8n|automat/i, "projects"],
-    ["🐍 Python APIs", /fastapi|flask|rest api/i, "experience"],
-  ];
-  const actions = document.querySelector("nav .wrap > .row");
-  const dialog = document.createElement("dialog");
-  if (actions && dialog.showModal) {
-    dialog.id = "ainav";
-    dialog.setAttribute("aria-label", "AI topic navigator");
-    dialog.innerHTML = '<h3 style="margin-top:0">✦ AI Navigator</h3><form><input placeholder="Type a topic, e.g. RAG, agents, OCR" aria-label="Topic"></form><div class="chips"></div><p class="dt" aria-live="polite">Pick a topic to jump to my related work.</p><button type="button" class="btn">Close</button>';
-    const input = dialog.querySelector("input"), chips = dialog.querySelector(".chips"), note = dialog.querySelector("p");
-    const go = (pattern, section) => {
-      const found = [...document.querySelectorAll("#experience .it, #pgrid > *, #github .card")].filter((el) => pattern.test(el.textContent));
-      const target = found.find((el) => el.closest("#" + section)) || found[0];
-      if (!target) { note.textContent = "No match yet. Try RAG, agents, OCR or Python."; return; }
-      dialog.close();
-      document.querySelectorAll(".hit").forEach((el) => el.classList.remove("hit"));
-      found.forEach((el) => el.classList.add("hit"));
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => found.forEach((el) => el.classList.remove("hit")), 4000);
-    };
-    topics.forEach(([name, pattern, section]) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "btn"; b.textContent = name;
-      b.onclick = () => go(pattern, section);
-      chips.append(b);
-    });
-    dialog.querySelector("form").onsubmit = (e) => {
-      e.preventDefault();
-      const q = input.value.trim();
-      if (!q) return;
-      const known = topics.find(([name, pattern]) => pattern.test(q) || name.toLowerCase().includes(q.toLowerCase()));
-      go(known ? known[1] : new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), known ? known[2] : "projects");
-    };
-    dialog.querySelector("p ~ button").onclick = () => dialog.close();
-    const open = () => { if (!document.querySelector("dialog[open]")) { dialog.showModal(); input.focus(); } };
-    const button = document.createElement("button");
-    button.id = "aib"; button.className = "btn"; button.textContent = "✦ AI"; button.title = "AI Navigator (Ctrl+K)";
-    button.setAttribute("aria-label", "Open AI navigator");
-    button.onclick = open;
-    actions.prepend(button);
-    document.body.append(dialog);
-    addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); } });
-  }
-
-  // Neural network background behind the intro
-  const hero = document.getElementById("home");
-  if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = document.createElement("canvas");
-  canvas.id = "net"; canvas.setAttribute("aria-hidden", "true");
-  const ctx = canvas.getContext && canvas.getContext("2d");
-  if (!ctx) return;
-  hero.prepend(canvas);
-  const nodes = Array.from({ length: 45 }, () => ({ x: Math.random(), y: Math.random(), dx: (Math.random() - 0.5) / 2500, dy: (Math.random() - 0.5) / 2500 }));
-  (function draw() {
-    const w = (canvas.width = canvas.clientWidth), h = (canvas.height = canvas.clientHeight);
-    ctx.fillStyle = "#22d3ee";
-    nodes.forEach((n, i) => {
-      n.x += n.dx; n.y += n.dy;
-      if (n.x < 0 || n.x > 1) n.dx *= -1;
-      if (n.y < 0 || n.y > 1) n.dy *= -1;
-      ctx.beginPath(); ctx.arc(n.x * w, n.y * h, 2, 0, 7); ctx.fill();
-      nodes.slice(i + 1).forEach((m) => {
-        const d = Math.hypot((n.x - m.x) * w, (n.y - m.y) * h);
-        if (d < 140) {
-          ctx.strokeStyle = `rgba(120,150,255,${1 - d / 140})`;
-          ctx.beginPath(); ctx.moveTo(n.x * w, n.y * h); ctx.lineTo(m.x * w, m.y * h); ctx.stroke();
-        }
+    // Skill category filtering
+    let activeSkill = "All";
+    const filterBox = $("#skillFilters"), skillGrid = $("#skillsGrid");
+    function renderSkills(){
+      filterBox.innerHTML = "";
+      ["All", ...Object.keys(SKILLS)].forEach(category => {
+        const b = document.createElement("button");
+        b.className = "filter" + (category === activeSkill ? " active" : "");
+        b.textContent = category; b.setAttribute("aria-pressed", String(category === activeSkill));
+        b.addEventListener("click", () => { activeSkill = category; renderSkills(); });
+        filterBox.append(b);
       });
-    });
-    requestAnimationFrame(draw);
-  })();
-})();
-</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Polugari Manohar","url":"https://polugarimanohar-ai.github.io/","jobTitle":"AI/ML Engineer","knowsAbout":["Generative AI","RAG","AI Agents","LangChain","LangGraph","LLM","FastAPI","Python","OCR","Computer Vision"]}</script>
-<style id="bot-style">
-#hire{display:none}
-#cbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:46}
-#chat{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100% - 24px));height:min(560px,70vh);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
-#chat[hidden]{display:none}
-#chat header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bd)}
-#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-line;font-size:.93rem}
-.msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--bd)}
-.msg.me{align-self:flex-end;background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
-.msg a{display:inline-block;margin:6px 10px 0 0;text-decoration:underline;font-weight:600}
-#sug{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}#sug button{white-space:nowrap;font-size:.8rem;padding:6px 12px}
-#chat form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--bd)}
-#chat input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
-@media(max-width:700px){#cbtn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#chat{right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px));height:min(520px,60vh)}}
-</style>
-<script>
-(() => {
-  const EMAIL = "polugarimanohar8@gmail.com";
-  const LINKS = { email: ["Email me", "mailto:" + EMAIL], linkedin: ["LinkedIn", "https://www.linkedin.com/in/polugari-manohar-2995a328b"], github: ["GitHub", "https://github.com/polugarimanohar-ai"] };
-  const clean = (el) => el.innerText ? el.innerText.trim() : el.textContent.replace(/\s+/g, " ").trim();
-  const all = (s) => [...document.querySelectorAll(s)];
-  // Details are read from the page, so the assistant stays current when the page changes
-  const titles = () => all("#pgrid h3").map(clean);
-  const skills = () => all("#sgrid > *").map(clean).join("\n");
-  const blocks = all("#about p, #about li, #experience .it, #pgrid > *, #github .card, #education .it, #achievements .card");
-
-  const intents = [
-    [/resume|\bcv\b/i, () => ["You can view or download the resume version closest to your role.", [["Open resumes", () => document.getElementById("dr").click()]]]],
-    [/contact|email|reach|hire him|interview|phone|call/i, () => ["The quickest way to reach Manohar is email or LinkedIn.\n" + EMAIL, [LINKS.email, LINKS.linkedin]]],
-    [/why.*(hire|you|him)|strength|summary|about|who/i, () => ["MCA graduate (CGPA 8.69) with 13+ months of AI/ML internship experience, hands-on with RAG, AI agents, OCR and FastAPI.", [LINKS.github, LINKS.email]]],
-    [/experience|intern|work(ed)?\b|company|month|fresher/i, () => ["13+ months of internship experience:\n• AI/ML Intern, Aventior Digital, Pune (Sep 2025 to Jun 2026)\n• Chatbot Developer Intern, ASVIX Innovations LLP, remote (May to Sep 2025)", [["Show on page", "#experience"]]]],
-    [/skill|stack|tech|tools|language|know/i, () => [skills() || "Python, LLMs, RAG, AI agents, FastAPI and OCR.", [["Show on page", "#skills"]]]],
-    [/project|built|portfolio|github/i, () => ["Projects:\n• " + titles().join("\n• "), [["Show on page", "#projects"], LINKS.github]]],
-    [/educat|degree|mca|cgpa|college|qualif/i, () => ["MCA, Madanapalle Institute of Technology & Science (JNTUA), 2025, CGPA 8.69\nB.Sc Computer Science, Lepakshi Degree College, 2023, CGPA 7.35", []]],
-    [/certif|course|ccna/i, () => ["CCNA, Cisco Cybersecurity, Scrimba AI Agents, Infosys Prompt Engineering, ExcelR Python and SQL, NASSCOM and Tata Data Visualisation.", []]],
-    [/role|position|looking|open to/i, () => ["Open to AI/ML engineering, generative AI, agentic AI, LLM/RAG and Python development roles.", [LINKS.email]]],
-    [/location|where|based|relocat|remote/i, () => ["Based in Andhra Pradesh, India. Please ask by email about relocation or remote work.", [LINKS.email]]],
-    [/salary|ctc|notice|join|availab/i, () => ["That isn't listed here. Please ask Manohar directly.", [LINKS.email, LINKS.linkedin]]],
-    [/^(hi|hello|hey)\b/i, () => ["Hello! Ask me about experience, skills, projects, education, resume or contact details.", []]],
-  ];
-
-  function reply(q) {
-    const words = q.toLowerCase().match(/[a-z0-9+#.]{3,}/g) || [];
-    const specific = words.filter((w) => !/^(the|and|you|your|have|has|does|did|with|any|what|tell|about|experience|project|projects|work|worked|skill|skills|know|used)$/.test(w));
-    const found = specific.map((w) => blocks.find((b) => b.textContent.toLowerCase().includes(w))).find(Boolean);
-    const hit = intents.find(([p]) => p.test(q));
-    // A named technology ("Pinecone", "YOLO") beats a general intent
-    if (found && (!hit || /experience|project|know|used|worked/i.test(q))) {
-      const text = clean(found);
-      return ["Here is what the portfolio says:\n" + (text.length > 320 ? text.slice(0, 320) + "…" : text), [["Show on page", () => found.scrollIntoView({ behavior: "smooth", block: "center" })]]];
+      skillGrid.innerHTML = "";
+      Object.entries(SKILLS).filter(([name]) => activeSkill === "All" || activeSkill === name).forEach(([name, values]) => {
+        const card = document.createElement("article"); card.className = "skill-card";
+        card.innerHTML = `<h3>${esc(name)}</h3><div class="pills">${values.map(v=>`<span class="pill">${esc(v)}</span>`).join("")}</div>`;
+        skillGrid.append(card);
+      });
     }
-    // Don't answer "do you know X?" with a generic list when X isn't on the page
-    const asked = q.match(/(?:do you know|does he know|experience (?:with|in)|know about|used)\s+([a-z0-9+#.\-]{2,})/i);
-    if (asked && !found && !document.querySelector("main").textContent.toLowerCase().includes(asked[1].toLowerCase().replace(/\.$/, ""))) {
-      return [asked[1] + " isn't listed in this portfolio. Please ask Manohar directly.", [LINKS.email, LINKS.linkedin]];
-    }
-    return hit ? hit[1]() : ["I couldn't find that in Manohar's portfolio. Please ask him directly.", [LINKS.email, LINKS.linkedin]];
-  }
+    renderSkills();
 
-  const chat = document.createElement("div");
-  chat.id = "chat"; chat.hidden = true; chat.setAttribute("role", "dialog"); chat.setAttribute("aria-label", "Portfolio assistant");
-  chat.innerHTML = '<header><b>✦ Ask about Manohar</b><button type="button" class="btn" aria-label="Close chat">✕</button></header><div id="log" aria-live="polite"></div><div id="sug"></div><form><input placeholder="Ask about skills, experience…" aria-label="Your question" maxlength="200"><button class="btn p">Send</button></form>';
-  const open = document.createElement("button");
-  open.id = "cbtn"; open.className = "btn p"; open.textContent = "💬 Chat";
-  document.body.append(chat, open);
-  const log = chat.querySelector("#log"), input = chat.querySelector("input");
-  const add = (who, text, actions = []) => {
-    const m = document.createElement("div");
-    m.className = "msg " + who; m.textContent = text;
-    if (actions.length) m.append(document.createElement("br"));
-    actions.forEach(([label, to]) => {
-      const a = document.createElement("a");
-      a.textContent = label;
-      a.href = typeof to === "string" ? to : "#";
-      if (typeof to === "function") a.onclick = (e) => { e.preventDefault(); to(); };
-      else if (to.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
-      m.append(a);
+    // Project cards and accessible case-study dialog
+    const grid = $("#projectGrid"), dialog = $("#projectDialog"), dialogContent = $("#dialogContent");
+    PROJECTS.forEach((p,i) => {
+      const card = document.createElement("article"); card.className = "project-card reveal";
+      card.innerHTML = `<div class="project-top"><span class="project-label">${esc(p.kind)}</span><span class="project-icon" aria-hidden="true">${esc(p.icon)}</span></div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p><div class="pills">${p.stack.slice(0,5).map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div><div class="project-link"><button class="text-btn" type="button" data-project="${i}">Explore case study ↗</button>${p.repo?`<a href="${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>`:""}</div>`;
+      grid.append(card);
     });
-    log.append(m);
-    log.scrollTop = log.scrollHeight;
-  };
-  const ask = (q) => { add("me", q); add("bot", ...reply(q)); };
-  ["Why hire him?", "Experience", "Skills", "Projects", "Resume", "Contact"].forEach((q) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "btn"; b.textContent = q; b.onclick = () => ask(q);
-    chat.querySelector("#sug").append(b);
-  });
-  const show = (state) => { chat.hidden = !state; if (state) input.focus(); };
-  open.onclick = () => show(chat.hidden);
-  chat.querySelector("header button").onclick = () => show(false);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
-  chat.querySelector("form").onsubmit = (e) => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ""; ask(q); } };
-  add("bot", "Hi! I answer questions about Manohar's experience, skills and projects. I only use details from this portfolio.");
-  if (location.hash === "#chat") show(true); // shareable link: …github.io/#chat
-})();
-</script>
-<style id="chat-pro">
-#chat.pro{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;inset:12px;width:auto;height:auto}
-#chat.pro[hidden]{display:none}
-#side{grid-row:1/-1;display:flex;flex-direction:column;gap:4px;padding:12px;overflow-y:auto;background:var(--bg);border-right:1px solid var(--bd)}
-#side a,#side button{display:flex;gap:10px;align-items:center;padding:9px 12px;border:0;border-radius:10px;background:none;color:var(--tx);font:500 .92rem Inter,sans-serif;text-align:left;cursor:pointer}
-#side a:hover,#side button:hover{background:var(--card)}
-#side .new{border:1px solid var(--bd);margin-bottom:10px}
-#side small{color:var(--mu);padding:12px 12px 4px}
-#chat.pro>header,#chat.pro>#log,#chat.pro>#sug,#chat.pro>form{grid-column:2}
-#chat.pro>header{gap:10px}#chat.pro header b{margin-right:auto}#tog{display:none}
-#chat.pro #log{padding:20px max(16px,calc((100% - 720px)/2));gap:18px}
-#chat.pro .msg.bot{position:relative;background:none;border:0;margin-left:42px;max-width:calc(100% - 42px);font-size:1rem}
-#chat.pro .msg.bot::before{content:"✦";position:absolute;left:-42px;top:8px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
-#chat.pro .msg.me{background:var(--card);color:var(--tx);border:1px solid var(--bd);max-width:75%}
-#hello{margin:auto 0 0;text-align:center;font:700 clamp(1.4rem,3vw,2rem) "Space Grotesk",sans-serif}
-#chat.pro #sug{flex-wrap:wrap;justify-content:center;padding:0 16px 12px}
-#chat.pro form{border:1px solid var(--bd);border-radius:999px;margin:0 auto 14px;width:min(720px,calc(100% - 24px));padding:6px 6px 6px 10px;background:var(--bg)}
-#chat.pro form input{border:0;background:none;outline:0}
-#chat.pro form:focus-within{border-color:var(--a);box-shadow:0 0 0 3px rgba(79,140,255,.25)}
-#chat.pro form .btn{width:42px;height:42px;padding:0;border-radius:50%;justify-content:center}
-.typing::after{content:"▍";animation:blink .8s steps(1) infinite}
-@media(max-width:700px){#chat.pro{inset:0;border-radius:0;grid-template-columns:minmax(0,1fr)}#chat.pro>header,#chat.pro>#log,#chat.pro>#sug,#chat.pro>form{grid-column:1}#side{display:none}#chat.side #side{display:flex;position:absolute;z-index:2;top:58px;bottom:0;left:0;width:240px}#tog{display:inline-flex}#chat.pro #sug{flex-wrap:nowrap;justify-content:flex-start}}
-</style>
-<script>
-(() => {
-  const chat = document.getElementById("chat");
-  if (!chat) return;
-  const log = chat.querySelector("#log"), input = chat.querySelector("input"), header = chat.querySelector("header");
-  chat.classList.add("pro");
-  chat.querySelector("form .btn").textContent = "↑";
-  chat.querySelector("form .btn").setAttribute("aria-label", "Send");
+    function openProject(p){
+      let content = `<div class="eyebrow">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>`;
+      if(p.problem) content += `<h4>Problem</h4><p>${esc(p.problem)}</p>`;
+      if(p.solution) content += `<h4>Solution</h4><p>${esc(p.solution)}</p>`;
+      if(p.flow) content += `<h4>Workflow / architecture</h4><div class="flow">${p.flow.map((x,i)=>`${i?'<span aria-hidden="true">→</span>':''}<span>${esc(x)}</span>`).join("")}</div>`;
+      content += `<h4>Technology stack</h4><div class="pills">${p.stack.map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</div>`;
+      if(p.features) content += `<h4>Key features</h4><ul>${p.features.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+      if(p.contribution) content += `<h4>My contribution</h4><p>${esc(p.contribution)}</p>`;
+      if(p.limits) content += `<h4>Current limitations</h4><ul>${p.limits.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+      if(p.repo) content += `<p><a class="btn primary" href="${esc(p.repo)}" target="_blank" rel="noopener">View source repository ↗</a></p>`;
+      dialogContent.innerHTML = content; dialog.showModal();
+    }
+    grid.addEventListener("click", e => { const b=e.target.closest("[data-project]"); if(b) openProject(PROJECTS[Number(b.dataset.project)]); });
+    $("#closeDialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => { if(e.target === dialog) dialog.close(); });
+    $("#quickView").addEventListener("click", () => {
+      dialogContent.innerHTML = `<div class="eyebrow">Recruiter quick view</div><h3>Polugari Manohar</h3><p>AI/ML and Generative AI developer with 13+ months of internship experience across AI/ML engineering and chatbot development.</p><h4>Target roles</h4><p>AI/ML Engineer · Generative AI Developer · Agentic AI Engineer · LLM/RAG Developer · Python Backend Developer</p><h4>Core skills</h4><p>Python · LangGraph · FastAPI · RAG · OCR · OpenCV · YOLO · Pinecone · ChromaDB</p><h4>Education</h4><p>MCA, CGPA 8.69 · Madanapalle Institute of Technology & Science (JNTUA)</p><h4>Contact</h4><p>polugarimanohar8@gmail.com · +91 99126 07655</p><p><a class="btn primary" href="resume.pdf" download>Download resume ↓</a> <a class="btn" href="mailto:polugarimanohar8@gmail.com">Email Manohar ↗</a></p>`;
+      dialog.showModal();
+    });
 
-  const side = document.createElement("nav");
-  side.id = "side"; side.setAttribute("aria-label", "Chat navigation");
-  // The site styles every <nav> as its floating top bar, so reset that
-  Object.assign(side.style, { position: "", top: "auto", left: "auto", transform: "none", width: "auto", borderRadius: "0", backdropFilter: "none" });
-  const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
-  const close = () => { chat.hidden = true; chat.classList.remove("side"); };
+    // Scroll progress, back-to-top and reveal-on-scroll
+    const backtop = $("#backtop");
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      $("#progress").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
+      backtop.classList.toggle("show", scrollY > 500);
+    }, {passive:true});
+    backtop.addEventListener("click", () => scrollTo({top:0,behavior:"smooth"}));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
+    }), {threshold:.08});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-  const hello = el("p", "How can I help you hire?", { id: "hello" });
-  log.prepend(hello);
-  side.append(el("button", "＋ New chat", { type: "button", className: "new", onclick: () => {
-    [...log.querySelectorAll(".msg")].slice(1).forEach((m) => m.remove());
-    hello.hidden = false; chat.classList.remove("side"); input.focus();
-  } }), el("small", "Go to"));
-  [["home", "⌂ Home"], ["about", "👤 About"], ["skills", "✦ Skills"], ["experience", "▤ Experience"], ["projects", "◆ Projects"], ["github", "⌘ GitHub repos"], ["education", "🎓 Education"], ["achievements", "🏆 Achievements"], ["contact", "✉ Contact"]]
-    .filter(([id]) => document.getElementById(id))
-    .forEach(([id, name]) => side.append(el("a", name, { href: "#" + id, onclick: close })));
-  side.append(el("small", "Quick actions"), el("button", "⬇ Resume", { type: "button", onclick: () => { close(); document.getElementById("dr").click(); } }));
-  chat.prepend(side);
-  header.prepend(el("button", "☰", { type: "button", id: "tog", className: "btn", ariaLabel: "Menu", onclick: () => chat.classList.toggle("side") }));
-
-  // Typing effect for new answers; the links appear with the message
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach((m) => {
-    if (!m.classList || !m.classList.contains("msg")) return;
-    if (m.classList.contains("me")) { hello.hidden = true; return; }
-    const node = m.firstChild, full = node ? node.textContent : "";
-    if (calm || !full) return;
-    let n = 0;
-    node.textContent = ""; m.classList.add("typing");
-    const timer = setInterval(() => {
-      n += 4; node.textContent = full.slice(0, n); log.scrollTop = log.scrollHeight;
-      if (n >= full.length) { clearInterval(timer); m.classList.remove("typing"); }
-    }, 16);
-  }))).observe(log, { childList: true });
-})();
-</script>
+    // Active navigation marker
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if(entry.isIntersecting){
+        document.querySelectorAll(".navlinks a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#"+entry.target.id));
+      }
+    }), {rootMargin:"-35% 0px -55% 0px"});
+    sections.forEach(s => navObserver.observe(s));
+  </script>
 </body>
 </html>
