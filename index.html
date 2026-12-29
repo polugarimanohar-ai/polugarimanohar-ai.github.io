@@ -698,7 +698,7 @@ let cur="All";const tabs=$("#stabs"),sg=$("#sgrid");
 function drawSk(){tabs.innerHTML="";["All",...Object.keys(SK)].forEach(k=>{const b=E("button",esc(k),"btn"+(k===cur?" on":""));b.setAttribute("aria-pressed",k===cur);b.onclick=()=>{cur=k;drawSk()};tabs.append(b)});
 sg.innerHTML="";Object.entries(SK).filter(([k])=>cur==="All"||k===cur).forEach(([k,v])=>sg.append(E("div","<h3>"+esc(k)+"</h3>"+v.map(s=>'<span class="tag">'+esc(s)+"</span>").join(""),"card")))}drawSk();
 /* projects */
-const pg=$("#pgrid"),tg=s=>s.map(x=>'<span class="tag">'+esc(x)+"</span>").join("");
+const pg=$("#pgrid"),tg=s=>s.map(x=>'<span class="tag">'+esc(x)+"</span>").join(""),li=a=>"<ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
 P.projects.forEach(p=>{const c=E("button",'<span class="badge">'+esc(p.tier)+"</span><h3>"+esc(p.title)+"</h3><p class='dt' style='margin:0 0 8px'>"+esc(p.summary)+"</p><div>"+tg(p.stack)+'</div><p class="dt" style="margin:10px 0 0">View case study →</p>',"card");c.style.cssText="text-align:left;cursor:pointer;font:inherit;color:inherit";c.setAttribute("aria-label","View case study: "+p.title);c.onclick=()=>openP(p);pg.append(c)});
 function openP(p){location.href="case-studies/"+encodeURIComponent(p.id)+".html"}
 /* documents */
