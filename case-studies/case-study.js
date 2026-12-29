@@ -53,6 +53,7 @@
   const actions = document.querySelector("[data-actions]");
   for (const [label, url] of [
     ["GitHub repository", project.repo],
+    ["Browser demo", project.demo],
     ["Project site", project.site]
   ]) {
     if (!url) continue;

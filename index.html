@@ -698,6 +698,15 @@ CONFIG.projects.unshift({
   repo: "https://github.com/polugarimanohar-ai/documind-ai",
   site: "https://polugarimanohar-ai.github.io/documind-ai/"
 });
+CONFIG.projects.unshift({
+  id: "nexadesk",
+  title: "NexaDesk-AI",
+  tier: "Featured",
+  stack: ["Python", "LangGraph", "Groq LLM", "RAG", "FastAPI", "ChromaDB", "PostgreSQL", "Streamlit"],
+  summary: "Agentic AI-powered IT Helpdesk Automation Platform built with Python, LangGraph, Groq LLM, RAG, FastAPI, ChromaDB, PostgreSQL and Streamlit.",
+  repo: "https://github.com/polugarimanohar-ai/NexaDesk-AI",
+  demo: "https://polugarimanohar-ai.github.io/#demo-nexadesk"
+});
 CONFIG.projects = CONFIG.projects.filter(project => project.repo);
 /* ===== end CONFIG ===== */
 const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
