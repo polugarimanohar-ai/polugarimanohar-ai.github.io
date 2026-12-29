@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI Resume Analyzer case study by Polugari Manohar.">
+    <title>AI Resume Analyzer | Polugari Manohar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-study.css">
+    <script src="case-study.js" defer></script>
+  </head>
+  <body>
+    <header><nav class="wrap topbar" aria-label="Case study navigation"><a class="brand" href="../">Manohar</a><a class="back" href="../#projects">← All projects</a></nav></header>
+    <main class="wrap" aria-labelledby="project-title">
+      <p class="eyebrow" data-tier></p><h1 id="project-title" data-title></h1><p class="summary" data-summary></p>
+      <div class="sections"><section class="panel"><h2>Technologies</h2><div class="tags" data-stack></div></section><div data-sections></div></div>
+      <nav class="actions" data-actions aria-label="Project links"></nav>
+    </main>
+    <footer><div class="wrap"><a href="../#projects">← Back to featured projects</a></div></footer>
+    <script id="case-study-data" type="application/json">
+    {"tier":"Featured","title":"AI Resume Analyzer","summary":"Compares a resume PDF with a job description and returns skill gaps, suggestions, a tailored resume and a PDF report.","stack":["Python","Streamlit","n8n","Groq LLM","ReportLab"],"problem":"Job seekers find it hard to see how well a resume fits a job description and which skills are missing.","solution":"A Streamlit app sends the resume PDF and job description to an n8n workflow. The workflow extracts the text and uses a Groq-hosted LLM to return an estimated match score, matching and missing skills, suggestions and a tailored resume. Prompts forbid inventing facts that are not in the resume.","flow":["Streamlit UI","n8n webhook","PDF text extraction","Groq LLM analysis","Tailored resume","Dashboard + PDF report"],"feat":["Resume PDF text extraction","Job description matching with an AI-estimated score (not an ATS score)","Matching and missing skills, ATS keywords","Experience, education and project analysis with suggestions","Tailored plain-text resume and downloadable PDF report"],"contribution":"Built the Streamlit interface, the n8n workflow, and the prompts and validation that keep results grounded in the uploaded resume.","limits":["Runs locally with n8n; there is no public demo yet","Scanned or image-only PDFs have no extractable text","Scores can vary slightly between runs"],"repo":"https://github.com/polugarimanohar-ai/Resume-Analyzer"}
+    </script>
+  </body>
+</html>
