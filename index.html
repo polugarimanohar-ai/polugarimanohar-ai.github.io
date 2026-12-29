@@ -348,13 +348,30 @@ Technologies:
 <!-- DEMOS -->
 <section id="demos"><div class="wrap">
 <h2>Try my <span class="grad">work</span></h2>
-<p class="sub">Simplified browser versions of two projects. No AI model is called, and what you type stays on your device.</p>
+<p class="sub">Four simplified browser demos. No external model or API is called, and the text you enter stays in your browser.</p>
 <div class="grid">
-<div class="card"><h3>PolicyPilot: ask a policy question</h3>
+<div class="card" id="demo-policypilot"><h3>PolicyPilot: ask a policy question</h3>
 <p>Keyword (BM25-style) search over sample policies. It cites its source, or says it can’t answer.</p>
 <input id="pq" class="dm" aria-label="Policy question" value="How much annual leave do I get?">
 <button class="btn p" id="pb">Ask</button><div id="pa" aria-live="polite"></div></div>
-<div class="card"><h3>Resume skill match</h3>
+<div class="card" id="demo-nexadesk"><h3>NexaDesk-AI: ticket triage</h3>
+<p>Preview a rule-based IT ticket category, priority, and suggested support queue.</p>
+<textarea id="deskTicket" class="dm" rows="3" aria-label="IT helpdesk ticket" placeholder="Describe an IT issue">The office VPN is down and the team cannot access internal tools.</textarea>
+<button class="btn p" id="deskTriage">Triage ticket</button>
+<div id="deskResult" aria-live="polite"></div>
+<p class="note">Browser-only prototype: no ticket is created and no helpdesk service or AI model is contacted.</p>
+</div>
+<div class="card" id="demo-documind"><h3>DocuMind AI: text extraction preview</h3>
+<p>Paste one page per block, separated by a line containing <code>---PAGE---</code>, then preview page counts and OCR flags.</p>
+<textarea id="documindPages" class="dm" rows="5" aria-label="Text from PDF pages">Annual leave accrues monthly and unused days may be carried forward.
+---PAGE---
+Short</textarea>
+<button class="btn p" id="documindRun">Process sample text</button>
+<div id="documindResult" aria-live="polite"></div>
+<div class="row"><button class="btn" id="documindTxt" disabled>Download TXT</button><button class="btn" id="documindJson" disabled>Download JSON</button></div>
+<p class="note">Browser-only prototype: paste text already extracted from a PDF. It does not open or parse PDF files.</p>
+</div>
+<div class="card" id="demo-resume"><h3>Resume skill match</h3>
 <p>Paste a job description and a resume to compare the skills each one names.</p>
 <textarea id="jd" class="dm" rows="3" aria-label="Job description" placeholder="Job description"></textarea>
 <textarea id="cvt" class="dm" rows="3" aria-label="Resume text" placeholder="Resume text"></textarea>
@@ -400,6 +417,7 @@ Explore my public repositories, projects and development work.
 <h3>PolicyPilot</h3>
 <p>Policy question answering with citations, hybrid retrieval and a self-correcting LangGraph agent.</p>
 <a class="btn p" href="https://github.com/polugarimanohar-ai/PolicyPilot" target="_blank" rel="noopener">View Repository ↗</a>
+<a class="btn" href="#demo-policypilot">Try Demo ↗</a>
 </div>
 
 <!-- NEXADESK AI -->
@@ -420,6 +438,7 @@ href="https://github.com/polugarimanohar-ai/NexaDesk-AI"
 target="_blank" rel="noopener">
 View Repository ↗
 </a>
+<a class="btn" href="#demo-nexadesk">Try Demo ↗</a>
 
 </div>
 
@@ -440,6 +459,7 @@ href="https://github.com/polugarimanohar-ai/documind-ai"
 target="_blank" rel="noopener">
 View Repository ↗
 </a>
+<a class="btn" href="#demo-documind">Try Demo ↗</a>
 
 </div>
 
@@ -460,6 +480,7 @@ href="https://github.com/polugarimanohar-ai/Resume-Analyzer"
 target="_blank" rel="noopener">
 View Repository ↗
 </a>
+<a class="btn" href="#demo-resume">Try Demo ↗</a>
 
 </div>
 
@@ -1144,6 +1165,12 @@ g("pb").onclick=run;g("pq").onkeydown=e=>{if(e.key==="Enter")run()};
 const K="Python,SQL,Java,JavaScript,Machine Learning,Deep Learning,NLP,Computer Vision,OCR,LLM,RAG,LangChain,LangGraph,FastAPI,Flask,Docker,AWS,Azure,Git,PyTorch,TensorFlow,OpenCV,YOLO,Pandas,Scikit-learn,ChromaDB,Pinecone,Streamlit".split(",");
 const has=(t,k)=>new RegExp("(^|[^a-z])"+k+"s?($|[^a-z])","i").test(t);
 g("mb").onclick=()=>{const j=g("jd").value,c=g("cvt").value;if(!j.trim()||!c.trim())return put(g("ma"),"Paste both texts first.");const n=K.filter(k=>has(j,k));if(!n.length)return put(g("ma"),"No skills from the demo list found in the job description.");const y=n.filter(k=>has(c,k)),m=n.filter(k=>!y.includes(k));put(g("ma"),y.length+" of "+n.length+" listed skills found","Matched: "+(y.join(", ")||"none"),"Missing: "+(m.join(", ")||"none"))};
+g("deskTriage").onclick=()=>{const text=g("deskTicket").value.trim();if(!text)return put(g("deskResult"),"Enter a ticket description first.");const routes=[[/password|login|account|locked/i,"Account access","Identity support"],[/vpn|wifi|network|internet|outage/i,"Network connectivity","Infrastructure support"],[/laptop|printer|monitor|keyboard|hardware/i,"Device and hardware","Endpoint support"],[/email|calendar|teams|outlook|application|software/i,"Business applications","Workplace technology"]];const match=routes.find(([pattern])=>pattern.test(text));const category=match?match[1]:"General IT request";const queue=match?match[2]:"Helpdesk";const priority=/outage|urgent|blocked|cannot access|can't access|security/i.test(text)?"High":/error|not working|failed|issue|problem/i.test(text)?"Medium":"Low";put(g("deskResult"),"Browser demo triage",`Category: ${category}`,`Priority: ${priority}`,`Suggested queue: ${queue}`,"No ticket was submitted.")};
+let documindResult=null;
+const downloadDemo=(filename,type,content)=>{const link=document.createElement("a");const url=URL.createObjectURL(new Blob([content],{type}));link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),0)};
+g("documindRun").onclick=()=>{const raw=g("documindPages").value;const pages=raw.split("---PAGE---").map(text=>text.trim()).filter(Boolean);if(!pages.length){documindResult=null;g("documindTxt").disabled=true;g("documindJson").disabled=true;return put(g("documindResult"),"Paste text for at least one page.");}const result={filename:"browser-demo.txt",page_count:pages.length,needs_ocr:pages.some(text=>text.length<20),pages:pages.map((text,index)=>({page_number:index+1,text,needs_ocr:text.length<20}))};documindResult=result;const flagged=result.pages.filter(page=>page.needs_ocr).map(page=>page.page_number);put(g("documindResult"),`Processed ${result.page_count} page(s), ${pages.reduce((total,text)=>total+text.length,0)} characters.`,flagged.length?`Pages flagged for OCR: ${flagged.join(", ")}.`:"No pages flagged for OCR.");g("documindTxt").disabled=false;g("documindJson").disabled=false};
+g("documindTxt").onclick=()=>{if(documindResult)downloadDemo("documind-demo.txt","text/plain",documindResult.pages.map(page=>`Page ${page.page_number}\n${page.text}`).join("\n\n"))};
+g("documindJson").onclick=()=>{if(documindResult)downloadDemo("documind-demo.json","application/json",JSON.stringify(documindResult,null,2))};
 })()</script>
 <script>(()=>{const g=document.getElementById("pgrid");if(g){const bar=document.createElement("div");bar.className="pf";
 [["All",/./],["Agents",/agent|langgraph/i],["RAG & LLM",/\bRAG\b|LLM/i],["Vision & OCR",/OCR|vision|YOLO|OpenCV/i],["Machine Learning",/machine learning|regression|scikit|price prediction/i]].forEach(([n,r],i)=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=n;b.setAttribute("aria-pressed",!i);b.onclick=()=>{[...g.children].forEach(c=>c.style.display=r.test(c.textContent)?"":"none");[...bar.children].forEach(x=>x.setAttribute("aria-pressed",x===b))};bar.append(b)});g.before(bar)}
