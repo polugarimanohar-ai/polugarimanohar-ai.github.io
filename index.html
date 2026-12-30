@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,13 +137,12 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
 <a href="#experience">Experience</a>
 <a href="#demos">Demos</a>
-<a href="#projects">Projects</a>
 <a href="#github">GitHub</a>
 <a href="#education">Education</a>
 <a href="#achievements">Achievements</a>
-<a href="#linkedin">LinkedIn</a>
 <a href="#contact">Contact</a>
 </div>
 
@@ -227,8 +225,7 @@ to a RAG-based chatbot for IGNOU’s MCJ programme.
 
 <p>
 Outside work I build projects with LLMs, RAG, LangGraph agents, OCR
-and FastAPI, including an AI resume analyzer and a voice-based
-restaurant ordering agent. I’m looking for roles in AI/ML engineering,
+and FastAPI, including an AI resume analyzer. I’m looking for roles in AI/ML engineering,
 generative AI, agentic AI, LLM/RAG development and Python development.
 </p>
 
@@ -266,6 +263,18 @@ generative AI, agentic AI, LLM/RAG development and Python development.
 </section>
 
 <!-- EXPERIENCE -->
+<section id="projects" class="alt">
+<div class="wrap rv">
+
+<h2>Featured <span class="grad">Projects</span></h2>
+
+<p class="sub">Tap a project for the case study.</p>
+
+<div class="grid" id="pgrid"></div>
+
+</div>
+</section>
+
 <section id="experience">
 <div class="wrap rv">
 
@@ -383,21 +392,9 @@ Short</textarea>
 <h2>For recruiters and <span class="grad">clients</span></h2>
 <p class="sub">MCA graduate (CGPA 8.69) with 13+ months of AI/ML internships. Looking for AI/ML, generative AI, LLM/RAG and Python roles. Core tools: Python, LangGraph, FastAPI, RAG, OCR.</p>
 <div class="row"><a class="btn p" href="mailto:polugarimanohar8@gmail.com?subject=Opportunity%20for%20Manohar">Email me about a role or project</a>
-<a class="btn" href="tel:+919912607655">Call +91 99126 07655</a>
 <a class="btn" href="resume.pdf" download>Download resume</a></div>
 </div></section>
 
-<section id="projects" class="alt">
-<div class="wrap rv">
-
-<h2>Featured <span class="grad">Projects</span></h2>
-
-<p class="sub">Tap a project for the case study.</p>
-
-<div class="grid" id="pgrid"></div>
-
-</div>
-</section>
 
 <!-- GITHUB REPOSITORIES - ADDED -->
 <section id="github">
@@ -592,26 +589,6 @@ conducted by Yogi Vemana University, Kadapa
 </div>
 </section>
 
-<!-- LINKEDIN -->
-<section id="linkedin">
-<div class="wrap rv">
-
-<h2>My LinkedIn <span class="grad">Activity</span></h2>
-
-<p class="sub">
-Tap a post to open it on LinkedIn in a new tab.
-</p>
-
-<div class="grid" id="lgrid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
-
-<div class="row">
-<a class="btn p" id="lip" target="_blank" rel="noopener">
-View my LinkedIn profile ↗
-</a>
-</div>
-
-</div>
-</section>
 
 <!-- RECRUITER QUICK VIEW -->
 <section id="recruiter" class="alt">
@@ -728,7 +705,7 @@ const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=CONFIG,dlg=$("#dlg"),ext=(el,u)=>{el.href=u;el.target="_blank";el.rel="noopener"};
 $("#yr").textContent=new Date().getFullYear();
-["#nin","#hli","#lip"].forEach(s=>ext($(s),P.linkedin));ext($("#hgh"),P.github);
+["#nin","#hli"].forEach(s=>ext($(s),P.linkedin));ext($("#hgh"),P.github);
 /* theme + menu + dialog */
 try{const t=localStorage.getItem("th");if(t){document.documentElement.dataset.theme=t;$("#th").textContent=t==="dark"?"☀":"☾"}}catch(e){}
 $("#th").onclick=()=>{const d=document.documentElement,now=d.dataset.theme||"dark",n=now==="dark"?"light":"dark";d.dataset.theme=n;$("#th").textContent=n==="dark"?"☀":"☾";try{localStorage.setItem("th",n)}catch(e){}};
@@ -751,7 +728,7 @@ function openP(p){location.href="case-studies/"+encodeURIComponent(p.id)+".html"
 function openD(d){show("<h3>"+esc(d.title)+"</h3><p class='dt'>"+esc(d.org)+"</p>"+d.pages.map(u=>"<img alt='"+esc(d.title)+"' src='"+esc(u)+"' style='width:100%;border-radius:10px;margin-bottom:10px'>").join("")+(d.file?"<a class='btn' href='"+esc(d.file)+"' target='_blank' rel='noopener'>Open PDF ↗</a>":""))}
 P.docs.forEach(d=>{const b=E("button","📄 "+esc(d.title),"btn");b.onclick=()=>openD(d);$("#docs").append(b)});
 /* linkedin posts */
-P.linkedinPosts.forEach((post,i)=>{const a=E("a",'<span class="tag" style="background:#0a66c2;color:#fff;border:0">in</span><b> LinkedIn post '+String(i+1).padStart(2,"0")+'</b><p class="dt">'+esc(post.description)+'</p><div class="dt">Open on LinkedIn ↗</div>',"card");ext(a,post.url);a.setAttribute("aria-label","Open LinkedIn post "+(i+1)+" in a new tab");$("#lgrid").append(a)});
+($("#lgrid")?P.linkedinPosts:[]).forEach((post,i)=>{const a=E("a",'<span class="tag" style="background:#0a66c2;color:#fff;border:0">in</span><b> LinkedIn post '+String(i+1).padStart(2,"0")+'</b><p class="dt">'+esc(post.description)+'</p><div class="dt">Open on LinkedIn ↗</div>',"card");ext(a,post.url);a.setAttribute("aria-label","Open LinkedIn post "+(i+1)+" in a new tab");$("#lgrid").append(a)});
 /* resumes */
 function resumeList(){const w=E("div","<h3>Download resume</h3><p class='dt'>Updated "+esc(P.resumeUpdated)+". Choose the version closest to the role.</p>");
 P.resumes.forEach(r=>{const row=E("div","<div><b>"+esc(r.label)+"</b><div class='dt'>"+esc(r.note)+"</div></div>","dl"),b=E("a","","btn");
@@ -892,7 +869,7 @@ main h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4p
 </style>
 <script>
 (() => {
-  const items = [["home","Home","⌂"],["about","About"],["skills","Skills","✦"],["experience","Experience","▤"],["projects","Projects","◆"],["github","GitHub"],["education","Education"],["achievements","Achievements"],["linkedin","LinkedIn"],["contact","Contact","✉"]]
+  const items = [["home","Home","⌂"],["about","About"],["skills","Skills","✦"],["projects","Projects","◆"],["experience","Experience","▤"],["github","GitHub"],["education","Education"],["achievements","Achievements"],["contact","Contact","✉"]]
     .filter(([id]) => document.getElementById(id));
   const make = (tag, id, label) => { const el = document.createElement(tag); el.id = id; if (label) el.setAttribute("aria-label", label); document.body.append(el); return el; };
   const dots = make("nav", "dots", "Sections"), bar = make("nav", "tabbar", "Quick sections");
